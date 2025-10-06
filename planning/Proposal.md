@@ -66,6 +66,6 @@ We want to find a correlation between poverty and crime in Montreal using data f
 
 [Dependencies in issue comments](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamabdullahafsanatin/520-project-khayer-mian-tran/-/issues/5)
 
-- Chart using [Chart.js](https://www.chartjs.org/)
+- Chart using [Chart.js](https://www.chartjs.org/) or [D3 js library](https://d3js.org)
 - Heatmap using [Heatmap.js](https://www.patrick-wied.at/static/heatmapjs/)
 - Map points using [React Leaflet](https://www.youtube.com/watch?v=jD6813wGdBA)

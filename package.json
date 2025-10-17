@@ -1,0 +1,13 @@
+{
+  "name": "520-project-khayer-mian-tran",
+  "version": "1.0.0",
+  "description": "Poverty And Crime",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "cd server && node bin/www",
+    "build": "cd client && npm install && npm run build && cd ../server && npm install"
+  },
+  "author": "Abdullah Mian, Tin Tran, Afsana Khayer",
+  "license": "ISC"
+}

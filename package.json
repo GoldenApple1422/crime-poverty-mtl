@@ -9,5 +9,9 @@
     "build": "cd client && npm install && npm run build && cd ../server && npm install"
   },
   "author": "Abdullah Mian, Tin Tran, Afsana Khayer",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "csv-parse": "^6.1.0",
+    "xlsx": "^0.18.5"
+  }
 }

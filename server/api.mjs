@@ -2,7 +2,7 @@ import express from 'express';
 import route from './routers/route.js';
 
 const app = express();
-const port = 3000;
+
 
 // Serve static files from the public directory
 app.use(express.static('../public'));
@@ -22,10 +22,6 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong!' });
 });
 
-// Start the server
-const server = app.listen(port, () => {
-  console.log(`Server listening at http://localhost:${port}`);
-});
 
 // Graceful shutdown on SIGTERM
 process.on('SIGTERM', () => {

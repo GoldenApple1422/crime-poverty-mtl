@@ -52,10 +52,6 @@ class DB {
   readAll() {
     return instance.collection.find().project({ _id: 0 }).toArray();
   }
-  async readMany(query) {
-    const cursor = await instance.collection.find(query);
-    return cursor;
-  }
   readOne(query) {
     return instance.collection.findOne(query);
   }

@@ -12,14 +12,20 @@ app.use(express.static('../public'));
 app.get('/api/allCrimes', async (req, res, next) => {
   try {
     await db.setCollection('crimes');
-    const crimes = await db.collection.readAll({
+    const crimes = await db.collection.find({
       DATE: {
         //within the year 2021
         $gte: new Date('2021-01-01T00:00:00Z'),
         $lte: new Date('2021-12-31T23:59:59Z')
+      }, 
+      CATEGORIE: { 
+        $in: [
+          'Infractions entrainant la mort',
+          'Vol de véhicule à moteur',
+          'Méfait'
+        ]
       }
-      
-    }).toArray();
+    }).project({ _id: 0 }).toArray();
     res.json(crimes);
   } catch (err) {
     console.error(err); 
@@ -27,18 +33,23 @@ app.get('/api/allCrimes', async (req, res, next) => {
   }
 });
 
-app.get('/api/allCrimes:crime', async (req, res, next) => {
+app.get('/api/allCrimes/:crime', async (req, res, next) => {
   try {
-    // const crime = 
-    await db.setCollection('crimes');
-    const crimes = await db.collection.find({
-      DATE: {
+    const crimeTypes = ['Infractions entrainant la mort', 'Vol de véhicule à moteur', 'Méfait'];
+    const crime = req.params.crime;
+    if(crimeTypes.includes(crime)){
+      await db.setCollection('crimes');
+      const crimes = await db.collection.readOne({
+        DATE: {
         //within the year 2021
-        $gte: new Date('2021-01-01T00:00:00Z'),
-        $lte: new Date('2021-12-31T23:59:59Z')
-      }
-    }).project({ _id: 0 }).toArray();
-    res.json(crimes);
+          $gte: new Date('2021-01-01T00:00:00Z'),
+          $lte: new Date('2021-12-31T23:59:59Z')
+        }, 
+        CATEGORIE: { crime}
+      });
+      res.json(crimes);
+    }
+    
   } catch (err) {
     console.error(err); 
     next(err);

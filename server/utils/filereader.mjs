@@ -30,7 +30,7 @@ async function readPovertyData(filter) {
   if(!filterOptions.includes(filter)) throw new Error('Invalid file filter');
   const fileData = await fs.readdir('./data');
   const filteredFileData = fileData.filter(file => file.includes(filter));
-  const dataObj = {};
+  const dataObj = [];
   let xlData;
   filteredFileData.forEach(file => {
     // https://stackoverflow.com/questions/28860728/reading-excel-file-using-node-js
@@ -42,7 +42,7 @@ async function readPovertyData(filter) {
     const keys = Object.keys(xlData[0]);
     const name = keys[keys.length - 1].replace('Pourcentage_', '').replaceAll('"', '');
     handleRowData(xlData, name, rowObj);
-    dataObj[name] = rowObj;
+    dataObj.push(rowObj);
   });
   // Since MTL data is always the same, we can just get the data once
   getMTLData(xlData, dataObj);
@@ -61,8 +61,8 @@ function getMTLData(xlData, dataObj) {
   const villeMTL = 'Ville de Montréal';
   handleRowData(xlData, aggMTL, aggMtlDataObj);
   handleRowData(xlData, villeMTL, villeMtlDataObj);
-  dataObj[aggMTL] = aggMtlDataObj;
-  dataObj[villeMTL] = villeMtlDataObj;
+  dataObj.push(aggMtlDataObj);
+  dataObj.push(villeMtlDataObj);
 }
 
 /**
@@ -75,6 +75,7 @@ function handleRowData(xlData, name, rowObj) {
   xlData.forEach(row => {
     const category = row['"Catégorie"'].replaceAll('"', '');
     const data = getRow(row, name);
+    rowObj['Quart'] = name;
     rowObj[category] = data;
   });
 }

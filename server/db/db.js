@@ -44,16 +44,39 @@ class DB {
     this.db = null;
     this.collection = null;
   }
+  async dropCollection() {
+    // https://www.mongodb.com/docs/manual/reference/method/db.collection.drop
+    await instance.collection.drop();
+  }
   //your additional queries here
   readAll() {
     return instance.collection.find().project({ _id: 0 }).toArray();
   }
-  create(quote) {
-    return instance.collection.insertOne(quote);
+  readOne(query) {
+    return instance.collection.findOne(query);
   }
-  async createMany(quotes) {
-    const result = await instance.collection.insertMany(quotes);
+  create(record) {
+    return instance.collection.insertOne(record);
+  }
+  async createMany(records) {
+    const result = await instance.collection.insertMany(records);
     return result.insertedCount;
+  }
+  async deleteMany(query) {
+    const result = await instance.collection.deleteMany(query);
+    return result.deletedCount;
+  }
+  async deleteOne(query) {
+    const result = await instance.collection.deleteOne(query);
+    return result.deletedCount;
+  }
+  async updateOne(query, update) {
+    const result = await instance.collection.updateOne(query, update);
+    return result.modifiedCount;
+  }
+  async updateMany(query, update) {
+    const result = await instance.collection.updateMany(query, update);
+    return result.modifiedCount;
   }
 }
 

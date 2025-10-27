@@ -28,7 +28,7 @@ app.get('/api/allCrimes', async (req, res, next) => {
     });
     res.json(crimes);
   } catch (err) {
-    console.error(err); 
+    console.error('Error in /api/allCrimes/' + err); 
     next(err);
   }
 });
@@ -51,7 +51,30 @@ app.get('/api/allCrimes/:crime', async (req, res, next) => {
     }
     
   } catch (err) {
-    console.error(err); 
+    console.error('Error in /api/allCrimes/:crime' + err); 
+    next(err);
+  }
+});
+
+
+app.get('/api/poverty/income', async (req, res, next) => {
+  try {
+    await db.setCollection('sfr-data');
+    const poverty = await db.readAll();
+
+    const result = poverty.map(item => ({
+      Quart: item.Quart,
+      'PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 
+      item['PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'],
+      'PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 
+      item['PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'], 
+      'Personnes autochtones sous le SFR-ApI':
+      item['Personnes autochtones sous le SFR-ApI']
+    }));
+
+    res.json(result);
+  } catch (err) {
+    console.error('Error in /api/poverty/household:', err);
     next(err);
   }
 });
@@ -59,21 +82,10 @@ app.get('/api/allCrimes/:crime', async (req, res, next) => {
 app.get('/api/poverty/household', async (req, res, next) => {
   try {
     await db.setCollection('mpc-data');
-    const poverty = await db.readAll();
-    res.json(poverty);
-  } catch (err) {
-    console.error(err); 
-    next(err);
-  }
-});
-
-app.get('/api/poverty/income', async (req, res, next) => {
-  try {
-    await db.setCollection('sfr-data');
     const poverty = await db.readMany();
     res.json(poverty);
   } catch (err) {
-    console.error(err); 
+    console.error('Error in /api/poverty/income' + err); 
     next(err);
   }
 });
@@ -85,7 +97,7 @@ app.get('/api/poverty/age', async (req, res, next) => {
     const poverty = await db.readMany();
     res.json(poverty);
   } catch (err) {
-    console.error(err); 
+    console.error('Error in /api/poverty/age' + err); 
     next(err);
   }
 });

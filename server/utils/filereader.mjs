@@ -8,7 +8,7 @@ import xlsx from 'xlsx';
  * @returns Returns the records in the actes-criminels.csv file
  */
 async function readCrimeData() {
-  const data = await fs.readFile('./data/actes-criminels.csv', 'utf-8');
+  const data = await fs.readFile('../data/actes-criminels.csv', 'utf-8');
   const records = parse(data, { columns: true, skip_empty_lines: true });
   records.forEach(record => {
     record['type'] = 'Point';
@@ -28,13 +28,13 @@ async function readCrimeData() {
 const filterOptions = ['MPC', 'Pauvreté', 'SFR'];
 async function readPovertyData(filter) {
   if(!filterOptions.includes(filter)) throw new Error('Invalid file filter');
-  const fileData = await fs.readdir('./data');
+  const fileData = await fs.readdir('../data');
   const filteredFileData = fileData.filter(file => file.includes(filter));
   const dataObj = [];
   let xlData;
   filteredFileData.forEach(file => {
     // https://stackoverflow.com/questions/28860728/reading-excel-file-using-node-js
-    const workbook = xlsx.readFile(`./data/${file}`);
+    const workbook = xlsx.readFile(`../data/${file}`);
     const sheetNameList = workbook.SheetNames;
     xlData = xlsx.utils.sheet_to_json(workbook.Sheets[sheetNameList[0]]);
     const rowObj = {};

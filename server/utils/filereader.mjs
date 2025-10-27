@@ -9,8 +9,10 @@ import xlsx from 'xlsx';
  */
 async function readCrimeData() {
   const data = await fs.readFile('../data/actes-criminels.csv', 'utf-8');
-  const records = parse(data, { columns: true, skip_empty_lines: true });
+  const records = parse(data, { columns: true, skipEmptyLines: true });
   records.forEach(record => {
+    // https://www.mongodb.com/docs/manual/reference/method/Date
+    record['DATE'] = new Date(record['DATE']);
     record['type'] = 'Point';
     record['coordinates'] = [record.LONGITUDE, record.LATITUDE];
     // https://stackoverflow.com/questions/3455405/how-do-i-remove-a-key-from-a-javascript-object

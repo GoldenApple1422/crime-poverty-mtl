@@ -9,7 +9,7 @@ import xlsx from 'xlsx';
  */
 async function readCrimeData() {
   const data = await fs.readFile('../data/actes-criminels.csv', 'utf-8');
-  const records = parse(data, { columns: true, skipEmptyLines: true }).filter(record => record['DATE'].includes('2021'));
+  const records = parse(data, { columns: true, skipEmptyLines: true });
   records.forEach(record => {
     // https://www.mongodb.com/docs/manual/reference/method/Date
     record['DATE'] = new Date(record['DATE']);

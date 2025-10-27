@@ -1,6 +1,10 @@
 import { db } from '../db/db.js';
 import { readCrimeData, readPovertyData } from './filereader.mjs';
 
+/**
+ * Seeds the crime data into the crimes collection
+ * @returns The number of records
+ */
 async function addCrimeData() {
   await db.setCollection('crimes');
   await db.dropCollection();
@@ -9,6 +13,9 @@ async function addCrimeData() {
   return numCrimeRecords;
 }
 
+/**
+ * Seeds all the poverty data into the mpc-data, pauv-data, and sfr-data collections
+ */
 async function addPovertyData() {
   const numMPCRecords = await addMPCData();
   console.log(`Inserted ${numMPCRecords} poverty documents into the mpc-data collection`);
@@ -18,6 +25,10 @@ async function addPovertyData() {
   console.log(`Inserted ${numSFRRecords} poverty documents into the sfr-data collection`);
 }
 
+/**
+ * Seeds the MPC data into the mpc-data collection
+ * @returns The number of records
+ */
 async function addMPCData() {
   await db.setCollection('mpc-data');
   await db.dropCollection();
@@ -26,6 +37,10 @@ async function addMPCData() {
   return numMPCRecords;
 }
 
+/**
+ * Seeds the Pauvreté data into the pauv-data collection
+ * @returns The number of records
+ */
 async function addPauvData() {
   await db.setCollection('pauv-data');
   await db.dropCollection();
@@ -34,6 +49,10 @@ async function addPauvData() {
   return numPauvRecords;
 }
 
+/**
+ * Seeds the SFR data into the sfr-data collection
+ * @returns The number of records
+ */
 async function addSFRData() {
   await db.setCollection('sfr-data');
   await db.dropCollection();
@@ -42,6 +61,10 @@ async function addSFRData() {
   return numSFRRecords;
 }
 
+/**
+ * Sets up the entire database by seeding the crime and poverty data
+ * into their respective collections
+ */
 async function seedDB() {
   try {
     await db.connect('dev');

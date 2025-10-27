@@ -12,7 +12,7 @@ app.use(express.static('../public'));
 app.get('/api/allCrimes', async (req, res, next) => {
   try {
     await db.setCollection('crimes');
-    const crimes = await db.collection.find({
+    const crimes = await db.readMany({
       DATE: {
         //within the year 2021
         $gte: new Date('2021-01-01T00:00:00Z'),
@@ -25,7 +25,7 @@ app.get('/api/allCrimes', async (req, res, next) => {
           'Méfait'
         ]
       }
-    }).project({ _id: 0 }).toArray();
+    });
     res.json(crimes);
   } catch (err) {
     console.error(err); 
@@ -39,17 +39,51 @@ app.get('/api/allCrimes/:crime', async (req, res, next) => {
     const crime = req.params.crime;
     if(crimeTypes.includes(crime)){
       await db.setCollection('crimes');
-      const crimes = await db.collection.find({
+      const crimes = await db.readMany({
         DATE: {
         //within the year 2021
           $gte: new Date('2021-01-01T00:00:00Z'),
           $lte: new Date('2021-12-31T23:59:59Z')
         }, 
         CATEGORIE: crime
-      }).project({ _id: 0 }).toArray();
+      });
       res.json(crimes);
     }
     
+  } catch (err) {
+    console.error(err); 
+    next(err);
+  }
+});
+
+app.get('/api/poverty/household', async (req, res, next) => {
+  try {
+    await db.setCollection('mpc-data');
+    const poverty = await db.readAll();
+    res.json(poverty);
+  } catch (err) {
+    console.error(err); 
+    next(err);
+  }
+});
+
+app.get('/api/poverty/income', async (req, res, next) => {
+  try {
+    await db.setCollection('sfr-data');
+    const poverty = await db.readMany();
+    res.json(poverty);
+  } catch (err) {
+    console.error(err); 
+    next(err);
+  }
+});
+
+
+app.get('/api/poverty/age', async (req, res, next) => {
+  try {
+    await db.setCollection('mpc-data');
+    const poverty = await db.readMany();
+    res.json(poverty);
   } catch (err) {
     console.error(err); 
     next(err);

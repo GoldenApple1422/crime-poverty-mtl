@@ -1,47 +1,61 @@
 import express from 'express';
-import db from 'db/db.js'
+import { db } from './db/db.js';
+
 
 const app = express();
 const port = 3000;
+await db.connect('dev');
 
-try{
-    db.connect();
 
-    app.use(express.static('../public')); 
+app.use(express.static('../public'));
 
-    app.listen(port, () => {});
+app.get('/api/allCrimes', async (req, res, next) => {
+  try {
+    await db.setCollection('crimes');
+    const crimes = await db.collection.readAll({
+      DATE: {
+        //within the year 2021
+        $gte: new Date('2021-01-01T00:00:00Z'),
+        $lte: new Date('2021-12-31T23:59:59Z')
+      }
+      
+    }).toArray();
+    res.json(crimes);
+  } catch (err) {
+    console.error(err); 
+    next(err);
+  }
+});
 
-    app.get('/api/allCrimes', async (req, res) => {
-        db.setCollection(dev.crimes);
-        db.readOne();
-        //since the dates are stores as strings I have to use regex to get the crimes commited in 2021
-        db.collection.readAll({
-            DATE: { $regex: /^2021-/ }
-        })
-    });
+app.get('/api/allCrimes:crime', async (req, res, next) => {
+  try {
+    // const crime = 
+    await db.setCollection('crimes');
+    const crimes = await db.collection.find({
+      DATE: {
+        //within the year 2021
+        $gte: new Date('2021-01-01T00:00:00Z'),
+        $lte: new Date('2021-12-31T23:59:59Z')
+      }
+    }).project({ _id: 0 }).toArray();
+    res.json(crimes);
+  } catch (err) {
+    console.error(err); 
+    next(err);
+  }
+});
 
-    app.get('/api/allCrimes/:crime', async (req, res) => {
-        const crime = req.params.crime;
-        db.setCollection(dev.crimes);
-        db.readOne();
-        //since the dates are stores as strings I have to use regex to get the crimes commited in 2021
-        db.collection.readAll({
-            DATE: { $regex: /^2021-/ }
-        })
-    });
+app.listen(port, () => {
+  console.log(`Example app app listening at http://localhost:${port}`);
+});
+app.use(function (req, res) {
+  res.status(404).send(`Sorry can't find that!`);
+});
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Something went wrong!' });
+});
+process.on('SIGTERM', () => app.close(() => {}));
 
-    app.use(function (req, res) {
-    res.status(404).send(`Sorry can't find that!`);
-    });
-
-    // eslint-disable-next-line no-unused-vars
-    app.use((err, req, res, next) => {
-    console.error(err.stack);
-    res.status(500).json({ error: 'Something went wrong!' });
-    });
-
-    process.on('SIGTERM', () => app.close(() => {}));
-}catch(e){
-    console.log(e);
-}
 

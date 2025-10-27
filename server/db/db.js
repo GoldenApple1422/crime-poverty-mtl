@@ -49,9 +49,8 @@ class DB {
     await instance.collection.drop();
   }
   //your additional queries here
-  async readAll() {
-    const cursor = await instance.collection.find().project({ _id: 0 });
-    return cursor;
+  readAll() {
+    return instance.collection.find().project({ _id: 0 }).toArray();
   }
   readOne(query) {
     return instance.collection.findOne(query);

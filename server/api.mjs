@@ -39,14 +39,14 @@ app.get('/api/allCrimes/:crime', async (req, res, next) => {
     const crime = req.params.crime;
     if(crimeTypes.includes(crime)){
       await db.setCollection('crimes');
-      const crimes = await db.collection.readOne({
+      const crimes = await db.collection.find({
         DATE: {
         //within the year 2021
           $gte: new Date('2021-01-01T00:00:00Z'),
           $lte: new Date('2021-12-31T23:59:59Z')
         }, 
-        CATEGORIE: { crime}
-      });
+        CATEGORIE: crime
+      }).project({ _id: 0 }).toArray();
       res.json(crimes);
     }
     

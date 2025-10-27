@@ -48,14 +48,12 @@ class DB {
     // https://www.mongodb.com/docs/manual/reference/method/db.collection.drop
     await instance.collection.drop();
   }
-  //your additional queries here
-  async readAll() {
-    const cursor = await instance.collection.find().project({ _id: 0 });
-    return cursor;
-  }
   async readMany(query) {
-    const cursor = await instance.collection.find(query);
-    return cursor;
+    return instance.collection.find(query).project({ _id: 0 }).toArray();
+  }
+  //your additional queries here
+  readAll() {
+    return instance.collection.find().project({ _id: 0 }).toArray();
   }
   readOne(query) {
     return instance.collection.findOne(query);

@@ -1,18 +1,19 @@
 import { expect } from 'chai';
 import sinon from 'sinon';
 import { db } from '../db/db.js';
-
+import app from '../app.js';
 let stubSetCollection;
 let stubDBReadAll;
 
-describe('GET /crime/crimes', () => {
+describe('GET api/crime/2021', () => {
   before(() => {
     stubSetCollection = sinon.stub(db, 'setCollection');
     stubSetCollection.resolves();
+
     stubDBReadAll = sinon.stub((db, 'readAll'));
     stubDBReadAll.resolves([{
       categorie: 'Vol',
-      date: '2021-09-13',
+      date: new Date('2021-11-11T00:00:00.000Z'),
       quart: 'jour',
       pdq: '30',
       X: '50.0',
@@ -23,7 +24,10 @@ describe('GET /crime/crimes', () => {
       ]
     }]);
   });
-});
-it('should compute the sum', () => {
-  expect(1 + 1).to.equal(2);
+  after(() => {
+    stubSetCollection.restore();
+    stubDBReadAll.restore();
+  });
+
+
 });

@@ -1,5 +1,3 @@
 import { expect } from 'chai';
+import {readCrimeData, readPovertyData} from '../utils/filereader.mjs';
 
-it('should compute the sum', () => {
-  expect(1 + 1).to.equal(2);
-});

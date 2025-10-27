@@ -4,97 +4,87 @@ import sinon from 'sinon';
 import { db } from '../db/db.js';
 import app from '../app.js';
 let stubSetCollection;
-let stubDBReadAll;
+let stubReadMany;
 
 describe('GET api/crimes', () => {
+  let mockData;
   before(() => {
+    mockData = [{
+      categorie: 'Infractions entrainant la mort',
+      date: new Date('2021-11-11T00:00:00.000Z'),
+      quart: 'jour',
+      pdq: '30',
+      X: '50.0',
+      Y: '50.0',
+      type: 'Point',
+      coordinates: [
+        50.0, 50.0
+      ]
+    }];
+  });
+  beforeEach(() => {
     stubSetCollection = sinon.stub(db, 'setCollection');
     stubSetCollection.resolves();
 
-    stubDBReadAll = sinon.stub((db, 'readMany'));
-    stubDBReadAll.resolves([{
-      categorie: 'Infractions entrainant la mort',
-      date: new Date('2021-11-11T00:00:00.000Z'),
-      quart: 'jour',
-      pdq: '30',
-      X: '50.0',
-      Y: '50.0',
-      type: 'Point',
-      coordinates: [
-        50.0, 50.0
-      ]
-    }]);
+    stubReadMany = sinon.stub(db, 'readMany');
+    stubReadMany.resolves(mockData);
   });
-  after(() => {
+  afterEach(() => {
     stubSetCollection.restore();
-    stubDBReadAll.restore();
+    stubReadMany.restore();
   });
 
   it('should respond with the json array', async () => {
-    const resp = await request(app).get('api/crimes');
-    expect(resp.body).to.deep.equal([{
-      categorie: 'Infractions entrainant la mort',
-      date: new Date('2021-11-11T00:00:00.000Z'),
-      quart: 'jour',
-      pdq: '30',
-      X: '50.0',
-      Y: '50.0',
-      type: 'Point',
-      coordinates: [
-        50.0, 50.0
-      ]
-    }]);
+    const resp = await request(app).get('/api/crimes');
+    expect(stubSetCollection.calledOnce).to.be.true;
+    expect(stubReadMany.calledOnce).to.be.true;
+    expect(resp.body).to.deep.equal(mockData);
   });
   
   it('should respond with status code 200', async () => {
-    const resp = await request(app).get('api/crimes');
+    const resp = await request(app).get('/api/crimes');
     expect(resp.statusCode).to.equal(200);
 
   });
 });
 
 describe('GET api/crimes/crime', () => {
-  before(() => {
+  let mockData;
+  before(()=>{
+    mockData = [{
+      categorie: 'Méfait',
+      date: new Date('2021-11-11T00:00:00.000Z'),
+      quart: 'jour',
+      pdq: '30',
+      X: '50.0',
+      Y: '50.0',
+      type: 'Point',
+      coordinates: [
+        50.0, 50.0
+      ]
+    }];
+  });
+  beforeEach(() => {
     stubSetCollection = sinon.stub(db, 'setCollection');
     stubSetCollection.resolves();
 
-    stubDBReadAll = sinon.stub((db, 'readMany'));
-    stubDBReadAll.resolves([{
-      categorie: 'Méfait',
-      date: new Date('2021-11-11T00:00:00.000Z'),
-      quart: 'jour',
-      pdq: '30',
-      X: '50.0',
-      Y: '50.0',
-      type: 'Point',
-      coordinates: [
-        50.0, 50.0
-      ]
-    }]);
+    stubReadMany = sinon.stub(db, 'readMany');
+    stubReadMany.resolves(mockData);
   });
-  after(() => {
+  afterEach(() => {
     stubSetCollection.restore();
-    stubDBReadAll.restore();
+    stubReadMany.restore();
   });
 
   it('should respond with the json array', async () => {
-    const resp = await request(app).get('api/crimes/Méfait');
-    expect(resp.body).to.deep.equal([{
-      categorie: 'Méfait',
-      date: new Date('2021-11-11T00:00:00.000Z'),
-      quart: 'jour',
-      pdq: '30',
-      X: '50.0',
-      Y: '50.0',
-      type: 'Point',
-      coordinates: [
-        50.0, 50.0
-      ]
-    }]);
+    const resp = await request(app).get('/api/crimes/Méfait');
+    expect(stubSetCollection.calledOnce).to.be.true;
+    expect(stubReadMany.calledOnce).to.be.true;
+    expect(resp.body).to.deep.equal(mockData);
   });
   
   it('should respond with status code 200', async () => {
-    const resp = await request(app).get('api/crimes');
+    const resp = await request(app).get('/api/crimes');
     expect(resp.statusCode).to.equal(200);
 
   });

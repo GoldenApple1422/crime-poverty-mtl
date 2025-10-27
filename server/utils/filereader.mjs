@@ -9,7 +9,7 @@ import xlsx from 'xlsx';
  */
 async function readCrimeData() {
   const data = await fs.readFile('../data/actes-criminels.csv', 'utf-8');
-  const records = parse(data, { columns: true, skip_empty_lines: true });
+  const records = parse(data, { columns: true, skipEmptyLines: true });
   records.forEach(record => {
     record['type'] = 'Point';
     record['coordinates'] = [record.LONGITUDE, record.LATITUDE];

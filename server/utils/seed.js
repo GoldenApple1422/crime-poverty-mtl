@@ -6,7 +6,7 @@ import { readCrimeData, readPovertyData } from './filereader.mjs';
  * @param database The database object
  * @returns The number of records
  */
-async function addCrimeData(database) {
+async function addCrimeData(database, readCrimeData) {
   await database.setCollection('crimes');
   await database.dropCollection();
   const crimeData = await readCrimeData();
@@ -18,12 +18,12 @@ async function addCrimeData(database) {
  * Seeds all the poverty data into the mpc-data, pauv-data, and sfr-data collections
  * @param database The database object
  */
-async function addPovertyData(database) {
-  const numMPCRecords = await addMPCData(database);
+async function addPovertyData(database, readPovertyData) {
+  const numMPCRecords = await addMPCData(database, readPovertyData);
   console.log(`Inserted ${numMPCRecords} poverty documents into the mpc-data collection`);
-  const numPauvRecords = await addPauvData(database);
+  const numPauvRecords = await addPauvData(database, readPovertyData);
   console.log(`Inserted ${numPauvRecords} poverty documents into the pauv-data collection`);
-  const numSFRRecords = await addSFRData(database);
+  const numSFRRecords = await addSFRData(database, readPovertyData);
   console.log(`Inserted ${numSFRRecords} poverty documents into the sfr-data collection`);
 }
 
@@ -32,7 +32,7 @@ async function addPovertyData(database) {
  * @param database The database object
  * @returns The number of records
  */
-async function addMPCData(database) {
+async function addMPCData(database, readPovertyData) {
   await database.setCollection('mpc-data');
   await database.dropCollection();
   const MPCData = await readPovertyData('MPC');
@@ -45,7 +45,7 @@ async function addMPCData(database) {
  * @param database The database object
  * @returns The number of records
  */
-async function addPauvData(database) {
+async function addPauvData(database, readPovertyData) {
   await database.setCollection('pauv-data');
   await database.dropCollection();
   const pauvData = await readPovertyData('Pauvreté');
@@ -58,7 +58,7 @@ async function addPauvData(database) {
  * @param database The database object
  * @returns The number of records
  */
-async function addSFRData(database) {
+async function addSFRData(database, readPovertyData) {
   await database.setCollection('sfr-data');
   await database.dropCollection();
   const sfrData = await readPovertyData('SFR');
@@ -74,9 +74,9 @@ async function addSFRData(database) {
 async function seedDB(database) {
   try {
     await database.connect('dev');
-    const numCrimeRecords = await addCrimeData(database);
+    const numCrimeRecords = await addCrimeData(database, readCrimeData);
     console.log(`Inserted ${numCrimeRecords} crime documents into the crimes collection`);
-    await addPovertyData(database);
+    await addPovertyData(database, readPovertyData);
   } catch (e) {
     console.error('An error has occurred while seeding.');
     console.dir(e.message);
@@ -89,4 +89,7 @@ async function seedDB(database) {
   }
 }
 
-seedDB(db);
+if (process.env.NODE_ENV !== 'test') {
+  seedDB(db);
+}
+export {addCrimeData, addPovertyData };

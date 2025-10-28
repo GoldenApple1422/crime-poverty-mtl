@@ -16,6 +16,14 @@ export default [
   js.configs.recommended,
   //override rules for all files
   {
+    files: ['**/*.test.{js,mjs,cjs}'],
+    languageOptions: {
+      globals: {
+        ...globals.mocha,
+      },
+    },
+  },
+  {
     languageOptions: {
       globals: {
         ...globals.node

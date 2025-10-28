@@ -1,9 +1,10 @@
 {
   "name": "server",
+  "type": "module",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "mocha --timeout 10000"
+    "test": "set NODE_ENV=test&& mocha --timeout 10000"
   },
   "keywords": [],
   "author": "",

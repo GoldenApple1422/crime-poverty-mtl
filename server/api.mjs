@@ -8,8 +8,8 @@ const app = express();
 app.use(express.static('public'));
 
 // Mount all API routes under /api
-app.use('/api', crimeRouter);
-app.use('/api', povertyRouter);
+app.use('/api/crimes', crimeRouter);
+app.use('/api/poverty', povertyRouter);
 
 
 // 404 handler for unmatched routes

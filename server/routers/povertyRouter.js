@@ -10,7 +10,7 @@ import { db } from '../db/db.js';
  * @description Retrieves income related poverty data for all neighborhoods.
  * @returns List of poverty records with data including 2021.
  */
-povertyRouter.get('/poverty/income', async (req, res, next) => {
+povertyRouter.get('/income', async (req, res, next) => {
   try {
     await db.setCollection('sfr-data');
     const poverty = await db.readAll();
@@ -37,7 +37,7 @@ povertyRouter.get('/poverty/income', async (req, res, next) => {
  * @description Retrieves income after tax poverty data for a specific neighborhood.
  * @returns Poverty indicators for the selected neighborhood.
  */
-povertyRouter.get('/poverty/income/:neighborhood', async (req, res, next) => {
+povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
   try {
     const neighborhoods = ['Anjou', 'Outremont', 'Pierrefonds-Roxboro',
       'Rivière-des-Prairies-Pointe-aux-Trembles', 'Rosemont-La Petite-Patrie',
@@ -76,7 +76,7 @@ povertyRouter.get('/poverty/income/:neighborhood', async (req, res, next) => {
  * @description Retrieves household poverty data from the mpc-data collection.
  * @returns List of household poverty records.
  */
-povertyRouter.get('/poverty/household', async (req, res, next) => {
+povertyRouter.get('/household', async (req, res, next) => {
   try {
     await db.setCollection('mpc-data');
     const poverty = await db.readMany();
@@ -92,7 +92,7 @@ povertyRouter.get('/poverty/household', async (req, res, next) => {
  * @description Retrieves age-related poverty data from the mpc-data collection.
  * @returns List of age based poverty records.
  */
-povertyRouter.get('/poverty/age', async (req, res, next) => {
+povertyRouter.get('/age', async (req, res, next) => {
   try {
     await db.setCollection('mpc-data');
     const poverty = await db.readMany();

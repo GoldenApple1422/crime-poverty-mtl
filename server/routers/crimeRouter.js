@@ -8,7 +8,7 @@ import { db } from '../db/db.js';
  * @description Retrieves all crimes in Montreal from 2021 for selected categories.
  * @returns List of crime records matching the filter.
  */
-crimeRouter.get('/crimes', async (req, res, next) => {
+crimeRouter.get('/', async (req, res, next) => {
   try {
     await db.setCollection('crimes');
     const crimes = await db.readMany({
@@ -38,7 +38,7 @@ crimeRouter.get('/crimes', async (req, res, next) => {
  * @description Retrieves crimes in Montreal from 2021 for a specific category.
  * @returns List of crime records for the specific category.
  */
-crimeRouter.get('/crimes/:crime', async (req, res, next) => {
+crimeRouter.get('/:crime', async (req, res, next) => {
   try {
     const crimeTypes = ['Infractions entrainant la mort', 'Vol de véhicule à moteur', 'Méfait'];
     const crime = req.params.crime;

@@ -4,9 +4,8 @@ import povertyRouter from './routers/povertyRouter.js';
 
 const app = express();
 
-
 // Serve static files from the public directory
-app.use(express.static('../public'));
+app.use(express.static('public'));
 
 // Mount all API routes under /api
 app.use('/api', crimeRouter);

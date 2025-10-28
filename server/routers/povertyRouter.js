@@ -94,7 +94,7 @@ povertyRouter.get('/household', async (req, res, next) => {
  */
 povertyRouter.get('/age', async (req, res, next) => {
   try {
-    await db.setCollection('mpc-data');
+    await db.setCollection('pauv-data');
     const poverty = await db.readMany();
     res.json(poverty);
   } catch (err) {

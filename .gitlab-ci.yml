@@ -50,10 +50,11 @@ lint-client:
 test-server:
   stage: test
   script:
-    - rm .env 
     - echo "ATLAS_URI=mongodb://fakeuri" > .env
     - npm run test
   allow_failure: false
+  after_script:
+    - rm .env
 
 build-frontend:
   stage: build

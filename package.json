@@ -8,7 +8,8 @@
     "start": "cd server && node bin/www",
     "dev": "cd server && node --watch bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
-    "lint": "cd server && eslint ."
+    "lint": "cd server && eslint .",
+    "seed": "cd server && node utils/seed.js"
   },
   "author": "Abdullah Mian, Tin Tran, Afsana Khayer",
   "license": "ISC",

@@ -21,7 +21,7 @@ router.get('/crimes', async (req, res, next) => {
     });
     res.json(crimes);
   } catch (err) {
-    console.error('Error in /api/allCrimes/' + err); 
+    console.error('Error in /api/crimes/' + err); 
     next(err);
   }
 });
@@ -46,7 +46,7 @@ router.get('/crimes/:crime', async (req, res, next) => {
     }
     
   } catch (err) {
-    console.error('Error in /api/allCrimes/:crime' + err); 
+    console.error('Error in /api/crimes/:crime' + err); 
     next(err);
   }
 });
@@ -69,7 +69,7 @@ router.get('/poverty/income', async (req, res, next) => {
 
     res.json(result);
   } catch (err) {
-    console.error('Error in /api/poverty/household:', err);
+    console.error('Error in /api/poverty/income:', err);
     next(err);
   }
 });
@@ -103,7 +103,7 @@ router.get('/poverty/income/:neighborhood', async (req, res, next) => {
     }
     
   } catch (err) {
-    console.error('Error in /api/poverty/household:', err);
+    console.error('Error in /api/poverty/income/:neighbourhood', err);
     next(err);
   }
 });
@@ -114,7 +114,7 @@ router.get('/poverty/household', async (req, res, next) => {
     const poverty = await db.readMany();
     res.json(poverty);
   } catch (err) {
-    console.error('Error in /api/poverty/income' + err); 
+    console.error('Error in /api/poverty/household' + err); 
     next(err);
   }
 });

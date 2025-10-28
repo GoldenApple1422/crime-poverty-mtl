@@ -1,5 +1,6 @@
 import express from 'express';
-import route from './routers/route.js';
+import crimeRouter from './routers/crimeRouter.js';
+import povertyRouter from './routers/povertyRouter.js';
 
 const app = express();
 
@@ -8,7 +9,9 @@ const app = express();
 app.use(express.static('../public'));
 
 // Mount all API routes under /api
-app.use('/api', route);
+app.use('/api', crimeRouter);
+app.use('/api', povertyRouter);
+
 
 // 404 handler for unmatched routes
 app.use((req, res) => {

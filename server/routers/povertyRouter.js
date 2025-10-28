@@ -1,73 +1,16 @@
 import express from 'express';
-const router = express.Router();
+const povertyRouter = express.Router();
 import { db } from '../db/db.js';
 
-// Connect to the MongoDB database named 'dev'
-await db.connect('dev');
 
-/**
- * @route GET /crimes
- * @description Retrieves all crimes in Montreal from 2021 for selected categories.
- * @returns List of crime records matching the filter.
- */
-router.get('/crimes', async (req, res, next) => {
-  try {
-    await db.setCollection('crimes');
-    const crimes = await db.readMany({
-      DATE: {
-        $gte: new Date('2021-01-01T00:00:00Z'),
-        $lte: new Date('2021-12-31T23:59:59Z')
-      },
-      CATEGORIE: {
-        $in: [
-          'Infractions entrainant la mort',
-          'Vol de véhicule à moteur',
-          'Méfait'
-        ]
-      }
-    });
-    res.json(crimes);
-  } catch (err) {
-    console.error('Error in /crimes:', err);
-    next(err);
-  }
-});
 
-/**
- * @route GET /crimes/:crime
- * @param {string} crime - Crime category to filter by.
- * @description Retrieves crimes in Montreal from 2021 for a specific category.
- * @returns List of crime records for the specific category.
- */
-router.get('/crimes/:crime', async (req, res, next) => {
-  try {
-    const crimeTypes = ['Infractions entrainant la mort', 'Vol de véhicule à moteur', 'Méfait'];
-    const crime = req.params.crime;
-    if (crimeTypes.includes(crime)) {
-      await db.setCollection('crimes');
-      const crimes = await db.readMany({
-        DATE: {
-          $gte: new Date('2021-01-01T00:00:00Z'),
-          $lte: new Date('2021-12-31T23:59:59Z')
-        },
-        CATEGORIE: crime
-      });
-      res.json(crimes);
-    } else {
-      res.status(400).json({ error: 'Invalid crime category' });
-    }
-  } catch (err) {
-    console.error('Error in /crimes/:crime:', err);
-    next(err);
-  }
-});
 
 /**
  * @route GET /poverty/income
  * @description Retrieves income related poverty data for all neighborhoods.
  * @returns List of poverty records with data including 2021.
  */
-router.get('/poverty/income', async (req, res, next) => {
+povertyRouter.get('/poverty/income', async (req, res, next) => {
   try {
     await db.setCollection('sfr-data');
     const poverty = await db.readAll();
@@ -83,7 +26,7 @@ router.get('/poverty/income', async (req, res, next) => {
 
     res.json(result);
   } catch (err) {
-    console.error('Error in /poverty/income:', err);
+    console.error('Error in /api/poverty/income:', err);
     next(err);
   }
 });
@@ -94,7 +37,7 @@ router.get('/poverty/income', async (req, res, next) => {
  * @description Retrieves income after tax poverty data for a specific neighborhood.
  * @returns Poverty indicators for the selected neighborhood.
  */
-router.get('/poverty/income/:neighborhood', async (req, res, next) => {
+povertyRouter.get('/poverty/income/:neighborhood', async (req, res, next) => {
   try {
     const neighborhoods = ['Anjou', 'Outremont', 'Pierrefonds-Roxboro',
       'Rivière-des-Prairies-Pointe-aux-Trembles', 'Rosemont-La Petite-Patrie',
@@ -119,11 +62,11 @@ router.get('/poverty/income/:neighborhood', async (req, res, next) => {
       };
 
       res.json(result);
-    } else {
-      res.status(400).json({ error: 'Invalid neighborhood name' });
+    }else{
+      res.status(404).json({error: 'The neighbourhood does not exist'});
     }
   } catch (err) {
-    console.error('Error in /poverty/income/:neighborhood:', err);
+    console.error('Error in /api/poverty/income/:neighbourhood', err);
     next(err);
   }
 });
@@ -133,13 +76,13 @@ router.get('/poverty/income/:neighborhood', async (req, res, next) => {
  * @description Retrieves household poverty data from the mpc-data collection.
  * @returns List of household poverty records.
  */
-router.get('/poverty/household', async (req, res, next) => {
+povertyRouter.get('/poverty/household', async (req, res, next) => {
   try {
     await db.setCollection('mpc-data');
     const poverty = await db.readMany();
     res.json(poverty);
   } catch (err) {
-    console.error('Error in /poverty/household:', err);
+    console.error('Error in /api/poverty/household' + err); 
     next(err);
   }
 });
@@ -149,7 +92,7 @@ router.get('/poverty/household', async (req, res, next) => {
  * @description Retrieves age-related poverty data from the mpc-data collection.
  * @returns List of age based poverty records.
  */
-router.get('/poverty/age', async (req, res, next) => {
+povertyRouter.get('/poverty/age', async (req, res, next) => {
   try {
     await db.setCollection('mpc-data');
     const poverty = await db.readMany();
@@ -160,4 +103,4 @@ router.get('/poverty/age', async (req, res, next) => {
   }
 });
 
-export default router;
+export default povertyRouter;

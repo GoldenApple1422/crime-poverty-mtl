@@ -1,17 +1,17 @@
 import { expect } from 'chai';
-import {request} from 'supertest';
+import request from 'supertest';
 import sinon from 'sinon';
 import { db } from '../db/db.js';
-import app from '../app.js';
+import app from '../api.mjs';
 let stubSetCollection;
 let stubReadMany;
-
+let stubConnect;
 describe('GET api/crimes', () => {
   let mockData;
   before(() => {
     mockData = [{
       categorie: 'Infractions entrainant la mort',
-      date: new Date('2021-11-11T00:00:00.000Z'),
+      date: '2021-11-11T00:00:00.000Z',
       quart: 'jour',
       pdq: '30',
       X: '50.0',
@@ -23,6 +23,7 @@ describe('GET api/crimes', () => {
     }];
   });
   beforeEach(() => {
+    stubConnect = sinon.stub(db, 'connect').resolves();
     stubSetCollection = sinon.stub(db, 'setCollection');
     stubSetCollection.resolves();
 
@@ -32,6 +33,7 @@ describe('GET api/crimes', () => {
   afterEach(() => {
     stubSetCollection.restore();
     stubReadMany.restore();
+    stubConnect.restore();
   });
 
   it('should respond with the json array', async () => {
@@ -53,7 +55,7 @@ describe('GET api/crimes/crime', () => {
   before(()=>{
     mockData = [{
       categorie: 'Méfait',
-      date: new Date('2021-11-11T00:00:00.000Z'),
+      date: '2021-11-11T00:00:00.000Z',
       quart: 'jour',
       pdq: '30',
       X: '50.0',
@@ -65,6 +67,7 @@ describe('GET api/crimes/crime', () => {
     }];
   });
   beforeEach(() => {
+    stubConnect = sinon.stub(db, 'connect').resolves();
     stubSetCollection = sinon.stub(db, 'setCollection');
     stubSetCollection.resolves();
 
@@ -74,6 +77,7 @@ describe('GET api/crimes/crime', () => {
   afterEach(() => {
     stubSetCollection.restore();
     stubReadMany.restore();
+    stubConnect.restore();
   });
 
   it('should respond with the json array', async () => {

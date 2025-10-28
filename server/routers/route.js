@@ -2,9 +2,6 @@ import express from 'express';
 const router = express.Router();
 import { db } from '../db/db.js';
 
-await db.connect('dev');
-
-
 router.get('/crimes', async (req, res, next) => {
   try {
     await db.setCollection('crimes');
@@ -44,6 +41,8 @@ router.get('/crimes/:crime', async (req, res, next) => {
         CATEGORIE: crime
       });
       res.json(crimes);
+    }else{
+      res.status(404).json({error: 'The crime you are looking for does not exitst'});
     }
     
   } catch (err) {

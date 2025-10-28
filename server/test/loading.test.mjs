@@ -1,7 +1,6 @@
 import { expect } from 'chai';
 import sinon from 'sinon';
-import * as seeding from '../utils/seed.js';
-import * as reading from '../utils/filereader.mjs';
+import {addCrimeData, addPovertyData} from '../utils/seed.js';
 
 describe('Test Seeding and Loading', () => {
   let stubDb;
@@ -16,15 +15,22 @@ describe('Test Seeding and Loading', () => {
   });
 
   afterEach(()=>{
-    stubDb.restore();
+    sinon.restore();
   });
 
   it('should call readCrimeData and then add crime', async () =>{
-    const readStub = sinon.stub(reading, 'readCrimeData').resolves([{crime: 'Crime'}]);
-    const numbCrime = await seeding.addCrimeData(stubDb);
-    expect(readStub.calledOnce).to.be.true;
-    expect(stubDb.setCollection.calledWidth('crimes')).to.be.true;
+    const stubReadCrimeData = sinon.stub().resolves([{ mock: 'crime' }]);
+    const numbCrime = await addCrimeData(stubDb, stubReadCrimeData);
+    expect(stubDb.setCollection.calledWith('crimes')).to.be.true;
     expect(stubDb.createMany.calledOnce).to.be.true;
     expect(numbCrime).to.equal(1);
   });
+
+  it('should call readPovertyData 3 times for MPC, pauv, and SFR', async () => {
+    const stubReadPovertyData = sinon.stub().resolves([{ mock: 'poverty' }]);
+    await addPovertyData(stubDb, stubReadPovertyData);
+    expect(stubDb.setCollection.callCount).to.equal(3);
+    expect(stubReadPovertyData.callCount).to.equal(3);
+  });
+
 });

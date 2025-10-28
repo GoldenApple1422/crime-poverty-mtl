@@ -1,0 +1,106 @@
+import express from 'express';
+const povertyRouter = express.Router();
+import { db } from '../db/db.js';
+
+
+
+
+/**
+ * @route GET /poverty/income
+ * @description Retrieves income related poverty data for all neighborhoods.
+ * @returns List of poverty records with data including 2021.
+ */
+povertyRouter.get('/income', async (req, res, next) => {
+  try {
+    await db.setCollection('sfr-data');
+    const poverty = await db.readAll();
+
+    const result = poverty.map(item => ({
+      Quart: item.Quart,
+      'PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 
+      item['PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'],
+      'PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 
+      item['PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'],
+      'Personnes autochtones sous le SFR-ApI': item['Personnes autochtones sous le SFR-ApI']
+    }));
+
+    res.json(result);
+  } catch (err) {
+    console.error('Error in /api/poverty/income:', err);
+    next(err);
+  }
+});
+
+/**
+ * @route GET /poverty/income/:neighborhood
+ * @param {string} neighborhood - Name of the neighborhood to filter by.
+ * @description Retrieves income after tax poverty data for a specific neighborhood.
+ * @returns Poverty indicators for the selected neighborhood.
+ */
+povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
+  try {
+    const neighborhoods = ['Anjou', 'Outremont', 'Pierrefonds-Roxboro',
+      'Rivière-des-Prairies-Pointe-aux-Trembles', 'Rosemont-La Petite-Patrie',
+      'Saint-Laurent', 'Saint-Léonard', 'Verdun', 'Ville-Marie',
+      'Villeray-Saint-Michel-Parc-Extension', 'Côte-des-Neiges-Notre-Dame-de-Grâce',
+      'Lachine', 'LaSalle', 'Le Plateau-Mont-Royal', 'Le Sud-Ouest',
+      'L\'Île-Bizard-Sainte-Geneviève', 'Mercier-Hochelaga-Maisonneuve', 'Montréal-Nord',
+      'Ahuntsic-Cartierville', 'Agglomération de Montréal', 'Ville de Montréal'];
+
+    const neighborhood = req.params.neighborhood;
+    if (neighborhoods.includes(neighborhood)) {
+      await db.setCollection('sfr-data');
+      const item = await db.readOne({ Quart: neighborhood });
+
+      const result = {
+        Quart: item.Quart,
+        'PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 
+        item['PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'],
+        'PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 
+        item['PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'],
+        'Personnes autochtones sous le SFR-ApI': item['Personnes autochtones sous le SFR-ApI']
+      };
+
+      res.json(result);
+    }else{
+      res.status(404).json({error: 'The neighbourhood does not exist'});
+    }
+  } catch (err) {
+    console.error('Error in /api/poverty/income/:neighbourhood', err);
+    next(err);
+  }
+});
+
+/**
+ * @route GET /poverty/household
+ * @description Retrieves household poverty data from the mpc-data collection.
+ * @returns List of household poverty records.
+ */
+povertyRouter.get('/household', async (req, res, next) => {
+  try {
+    await db.setCollection('mpc-data');
+    const poverty = await db.readMany();
+    res.json(poverty);
+  } catch (err) {
+    console.error('Error in /api/poverty/household' + err); 
+    next(err);
+  }
+});
+
+/**
+ * @route GET /poverty/age
+ * @description Retrieves age-related poverty data from the mpc-data collection.
+ * @returns List of age based poverty records.
+ */
+povertyRouter.get('/age', async (req, res, next) => {
+  try {
+    await db.setCollection('mpc-data');
+    const poverty = await db.readMany();
+    res.json(poverty);
+  } catch (err) {
+    console.error('Error in /poverty/age:', err);
+    next(err);
+  }
+});
+
+export default povertyRouter;

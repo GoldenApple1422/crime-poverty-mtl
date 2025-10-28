@@ -1,5 +1,6 @@
 import express from 'express';
-import route from './routers/route.js';
+import crimeRouter from './routers/crimeRouter.js';
+import povertyRouter from './routers/povertyRouter.js';
 
 const app = express();
 
@@ -7,7 +8,9 @@ const app = express();
 app.use(express.static('public'));
 
 // Mount all API routes under /api
-app.use('/api', route);
+app.use('/api/crimes', crimeRouter);
+app.use('/api/poverty', povertyRouter);
+
 
 // 404 handler for unmatched routes
 app.use((req, res) => {
@@ -19,6 +22,14 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err.stack);
   res.status(500).json({ error: 'Something went wrong!' });
+});
+
+
+// Graceful shutdown on SIGTERM
+process.on('SIGTERM', () => {
+  server.close(() => {
+    console.log('Server closed gracefully.');
+  });
 });
 
 export default app;

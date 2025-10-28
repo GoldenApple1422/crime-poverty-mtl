@@ -6,10 +6,26 @@ import app from '../api.mjs';
 let stubSetCollection;
 let stubReadMany;
 let stubConnect;
+
+/**
+ * Testing the all crime api
+ */
 describe('GET api/crimes', () => {
   let mockData;
   before(() => {
     mockData = [{
+      categorie: 'Infractions entrainant la mort',
+      date: '2021-11-11T00:00:00.000Z',
+      quart: 'jour',
+      pdq: '30',
+      X: '50.0',
+      Y: '50.0',
+      type: 'Point',
+      coordinates: [
+        50.0, 50.0
+      ]
+    },
+    {
       categorie: 'Infractions entrainant la mort',
       date: '2021-11-11T00:00:00.000Z',
       quart: 'jour',
@@ -50,6 +66,10 @@ describe('GET api/crimes', () => {
   });
 });
 
+
+/**
+ * Testing a specific crime
+ */
 describe('GET api/crimes/crime', () => {
   let mockData;
   before(()=>{
@@ -88,8 +108,12 @@ describe('GET api/crimes/crime', () => {
   });
   
   it('should respond with status code 200', async () => {
-    const resp = await request(app).get('/api/crimes');
+    const resp = await request(app).get('/api/crimes/Méfait');
     expect(resp.statusCode).to.equal(200);
 
+  });
+  it('should respond with status code 404', async () => {
+    const resp = await request(app).get('/api/crimes/INVALID');
+    expect(resp.statusCode).to.equal(404);
   });
 });

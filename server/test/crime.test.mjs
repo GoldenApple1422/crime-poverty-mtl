@@ -13,43 +13,16 @@ let stubConnect;
 describe('GET api/crimes', () => {
   let mockData;
   before(() => {
-    mockData = [{
-      categorie: 'Infractions entrainant la mort',
-      date: '2021-11-11T00:00:00.000Z',
-      quart: 'jour',
-      pdq: '30',
-      X: '50.0',
-      Y: '50.0',
-      type: 'Point',
-      coordinates: [
-        50.0, 50.0
-      ]
-    },
-    {
-      categorie: 'Infractions entrainant la mort',
-      date: '2021-11-11T00:00:00.000Z',
-      quart: 'jour',
-      pdq: '30',
-      X: '50.0',
-      Y: '50.0',
-      type: 'Point',
-      coordinates: [
-        50.0, 50.0
-      ]
-    }];
+    mockData = [
+      getMockData(),
+      getMockData()
+    ];
   });
   beforeEach(() => {
-    stubConnect = sinon.stub(db, 'connect').resolves();
-    stubSetCollection = sinon.stub(db, 'setCollection');
-    stubSetCollection.resolves();
-
-    stubReadMany = sinon.stub(db, 'readMany');
-    stubReadMany.resolves(mockData);
+    setStub(mockData);
   });
   afterEach(() => {
-    stubSetCollection.restore();
-    stubReadMany.restore();
-    stubConnect.restore();
+    restoreStub();
   });
 
   it('should respond with the json array', async () => {
@@ -73,31 +46,13 @@ describe('GET api/crimes', () => {
 describe('GET api/crimes/crime', () => {
   let mockData;
   before(()=>{
-    mockData = [{
-      categorie: 'Méfait',
-      date: '2021-11-11T00:00:00.000Z',
-      quart: 'jour',
-      pdq: '30',
-      X: '50.0',
-      Y: '50.0',
-      type: 'Point',
-      coordinates: [
-        50.0, 50.0
-      ]
-    }];
+    mockData = getMockData();
   });
   beforeEach(() => {
-    stubConnect = sinon.stub(db, 'connect').resolves();
-    stubSetCollection = sinon.stub(db, 'setCollection');
-    stubSetCollection.resolves();
-
-    stubReadMany = sinon.stub(db, 'readMany');
-    stubReadMany.resolves(mockData);
+    setStub(mockData);
   });
   afterEach(() => {
-    stubSetCollection.restore();
-    stubReadMany.restore();
-    stubConnect.restore();
+    restoreStub();
   });
 
   it('should respond with the json array', async () => {
@@ -117,3 +72,35 @@ describe('GET api/crimes/crime', () => {
     expect(resp.statusCode).to.equal(404);
   });
 });
+
+
+function getMockData() {
+  return {
+    categorie: 'Méfait',
+    date: '2021-11-11T00:00:00.000Z',
+    quart: 'jour',
+    pdq: '30',
+    X: '50.0',
+    Y: '50.0',
+    type: 'Point',
+    coordinates: [
+      50.0, 50.0
+    ]
+  };
+}
+
+function setStub(mockData) {
+  stubConnect = sinon.stub(db, 'connect').resolves();
+  stubSetCollection = sinon.stub(db, 'setCollection');
+  stubSetCollection.resolves();
+
+  stubReadMany = sinon.stub(db, 'readMany');
+  stubReadMany.resolves(mockData);
+}
+
+function restoreStub() {
+  stubSetCollection.restore();
+  stubReadMany.restore();
+  stubConnect.restore();
+}
+

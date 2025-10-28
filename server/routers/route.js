@@ -26,10 +26,12 @@ router.get('/crimes', async (req, res, next) => {
         ]
       }
     });
+    console.log(crimes);
     res.json(crimes);
   } catch (err) {
     console.error('Error in /api/crimes/' + err); 
     next(err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 

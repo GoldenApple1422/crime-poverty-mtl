@@ -98,6 +98,8 @@ router.get('/poverty/income/:neighborhood', async (req, res, next) => {
       item['Personnes autochtones sous le SFR-ApI']
       };
       res.json(result);
+    }else{
+      res.status(404).json({error: 'The neighbourhood does not exist'});
     }
     
   } catch (err) {

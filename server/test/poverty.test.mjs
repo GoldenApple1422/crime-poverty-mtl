@@ -21,8 +21,16 @@ describe('GET api/poverty/income', () => {
   });
 
   it('should respond with a json array', async () => {
-
+    const resp = await request(app).get('/api/poverty/income');
+    expect(stubSetCollection.calledOnce).to.be.true;
+    expect(stubReadMany.calledOnce).to.be.true;
+    expect(resp.body).to.deep.equal(mockData);
   });
+  it('should respond with a status code 200', async () => {
+    const resp = await request(app).get('/api/poverty/income');
+    expect(resp.statusCode).to.equal(200);
+  });
+   
 });
 
 describe('GET api/poverty/household', () => {
@@ -38,6 +46,12 @@ describe('GET api/poverty/household', () => {
     restoreStub();
   });
 
+  it('should respond with a json array', async () => {
+
+  });
+  it('should respond with a status code 200', async () => {
+
+  });  
 });
 
 
@@ -53,6 +67,13 @@ describe('GET api/poverty/age', () => {
   afterEach(() => {
     restoreStub();
   });
+
+  it('should respond with a json array', async () => {
+
+  });
+  it('should respond with a status code 200', async () => {
+
+  });  
 });
 
 

@@ -2,13 +2,21 @@
 // Posted by t-wise
 // Retrieved 2025-11-09, License - CC BY-SA 4.0
 
-import { useEffect } from 'react';
-import { LayerGroup, useMap } from 'react-leaflet';
+import { useEffect, useRef } from 'react';
+import { LayerGroup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet.heat';
+
+/**
+ * HeatmapLayer component that adds a heatmap layer to a Leaflet map.
+ * @param {Array} crimes - Array of crime objects with coordinates.
+ */
 export default function HeatmapLayer({ crimes }){
-    const map = useMap()
+    // ref to the layer group to which we'll add the heatmap layer
+    // only way to add the heatmap since the actual heat data is not a react component
+    const layerRef = useRef();
     useEffect(() => {
+        // Could be null if the crimes has not yet loaded
         const points = crimes ? 
         crimes.map((r) => {
             return [r.coordinates[0], r.coordinates[1]]; // lat lng
@@ -28,7 +36,9 @@ export default function HeatmapLayer({ crimes }){
                 0.8: 'orange',
                 1.0: 'red'
             },
-        }).addTo(map);
-    }, [crimes, map]);
-
+        }).addTo(layerRef.current);
+    }, [crimes]);
+    return (
+        <LayerGroup ref={layerRef} />
+    )
 }

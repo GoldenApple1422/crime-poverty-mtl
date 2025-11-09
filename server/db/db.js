@@ -1,8 +1,15 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
-process.loadEnvFile('../.env');
+if (process.env.NODE_ENV !== 'test') {
+  try{
+    process.loadEnvFile('../.env');
+  } catch (err){
+    // eslint-disable-next-line no-console
+    console.warn(`No env found: ${err.status}`);
+  }
+    
+}
 const dbUrl = process.env.ATLAS_URI;
-
 let instance = null;
 
 /**

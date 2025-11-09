@@ -25,11 +25,4 @@ app.use((err, req, res, next) => {
 });
 
 
-// Graceful shutdown on SIGTERM
-process.on('SIGTERM', () => {
-  server.close(() => {
-    console.log('Server closed gracefully.');
-  });
-});
-
 export default app;

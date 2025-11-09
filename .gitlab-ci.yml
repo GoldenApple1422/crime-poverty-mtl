@@ -50,11 +50,9 @@ lint-client:
 test-server:
   stage: test
   script:
-    - echo "ATLAS_URI=mongodb://fakeuri" > .env
     - npm run test
   allow_failure: false
-  after_script:
-    - rm .env
+
 
 build-frontend:
   stage: build
@@ -69,4 +67,4 @@ build-frontend:
     expire_in: 1 days
     when: on_success
     paths:
-      - client/build
+      - client/dist

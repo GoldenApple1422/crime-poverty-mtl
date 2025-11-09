@@ -62,7 +62,7 @@ Run npm run dev or npm run start in the root of the project
 
 ```
 cd client
-Start dev server
+vite
 ```
 
 ### Just the server

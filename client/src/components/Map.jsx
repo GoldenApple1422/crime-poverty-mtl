@@ -43,7 +43,7 @@ export default function Map({crimes}) {
                     return <Marker
                         icon={customIcon}
                         key={crime._id}
-                        position={[crime.coordinates[1], crime.coordinates[0]]}
+                        position={crime.coordinates}
                     />
 
                 })}

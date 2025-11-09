@@ -1,12 +1,14 @@
 import { 
   MapContainer, 
   Marker,
-  Polyline, 
-  TileLayer
+  TileLayer,
+  LayersControl, 
+  LayerGroup
 } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './Map.css';
-import { Icon  } from 'leaflet';
+import { Icon } from 'leaflet';
+import HeatmapLayer from './HeatmapLayer';
 
 // https://stackoverflow.com/questions/49441600/react-leaflet-marker-files-not-found
 import icon from 'leaflet/dist/images/marker-icon.png';
@@ -35,18 +37,30 @@ export default function Map({crimes}) {
                 minZoom={10}
                 maxZoom={16}
             >
-                <TileLayer
-                    attribution={attribution}
-                    url={tileUrl}
-                />
-                {crimes.map((crime) => {
-                    return <Marker
-                        icon={customIcon}
-                        key={crime._id}
-                        position={crime.coordinates}
-                    />
-
-                })}
+                {/* https://react-leaflet.js.org/docs/example-layers-control */}
+                <LayersControl position="topright">
+                    {/* https://stackoverflow.com/questions/51046646/react-leaflet-layerscontroll-baselayer-object-example */}
+                    <LayersControl.BaseLayer checked name="Regular Map">
+                        <TileLayer
+                            attribution={attribution}
+                            url={tileUrl}
+                        />
+                    </LayersControl.BaseLayer>
+                    <LayersControl.Overlay checked name="Crime Markers">
+                        <LayerGroup>
+                            {crimes.map((crime) => {
+                                return <Marker
+                                    icon={customIcon}
+                                    key={crime._id}
+                                    position={crime.coordinates}
+                                />
+                            })}
+                        </LayerGroup>
+                    </LayersControl.Overlay>
+                    <LayersControl.Overlay checked name="Heatmap Layer">
+                            <HeatmapLayer crimes={crimes} />
+                    </LayersControl.Overlay>
+                </LayersControl>
             </MapContainer>
         </div>
     );

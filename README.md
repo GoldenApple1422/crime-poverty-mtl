@@ -71,3 +71,13 @@ vite
 cd server
 node bin/www
 ```
+
+## Attributions
+* **CSV-parse**: Converting CSV text into usable js arrays. Used for our data files
+* **Express**: Node.js framework used to serve web routes
+* **Mongodb**: NoSQL db used to store our data 
+* **Xlsx**: Used to extract data from excel files
+* **Chai**: Assertion library to write test cases
+* **Mocha**: JS testing framework to run and organize our tests
+* **Sinon**: Used for creating spies, mocks and stubs for testing purposes
+* **Supertest**: Used to mock our express app

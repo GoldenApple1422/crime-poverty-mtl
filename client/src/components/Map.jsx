@@ -20,6 +20,10 @@ const customIcon = new Icon({
   iconAnchor: [22, 30]
 });
 
+/**
+ * Map component that displays a Leaflet map with crime markers and a heatmap layer.
+ * @param {Array} crimes - Array of crime objects with coordinates.
+ */
 export default function Map({crimes}) {
 
     const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -46,7 +50,7 @@ export default function Map({crimes}) {
                             url={tileUrl}
                         />
                     </LayersControl.BaseLayer>
-                    <LayersControl.Overlay checked name="Crime Markers">
+                    <LayersControl.Overlay name="Crime Markers">
                         <LayerGroup>
                             {crimes.map((crime) => {
                                 return <Marker
@@ -58,7 +62,7 @@ export default function Map({crimes}) {
                         </LayerGroup>
                     </LayersControl.Overlay>
                     <LayersControl.Overlay checked name="Heatmap Layer">
-                            <HeatmapLayer crimes={crimes} />
+                        <HeatmapLayer crimes={crimes} />
                     </LayersControl.Overlay>
                 </LayersControl>
             </MapContainer>

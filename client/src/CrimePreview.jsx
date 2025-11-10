@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Map from './components/Map';
+import MapSection from './components/Map/MapSection';
 
 /**
  * CrimePreview component
@@ -11,33 +11,32 @@ export default function CrimePreview() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/crimes')
-      .then(res => res.json())
-      .then(data => {
-        //show only first 3 records
+    fetch('/api/crimes').
+      then(res => res.json()).
+      then(data => {
         setCrimes(data);
-        console.log(data.slice(0, 3));
         setLoading(false);
-      })
-      .catch(err => {
+      }).
+      catch(err => {
         console.error('Error fetching crimes:', err);
         setLoading(false);
       });
   }, []);
-
+    
   if (loading) return <p>Loading crime data...</p>;
-
+    
   return (
     <div>
       <h2>Crime Preview</h2>
       <ul>
-        {crimes.slice(0, 3).map((crime, index) => (
+        {/* show only first 3 records */}
+        {crimes.slice(0, 3).map((crime, index) => 
           <li key={index}>
             {crime.CATEGORIE} — {new Date(crime.DATE).toLocaleDateString()}
           </li>
-        ))}
+        )}
       </ul>
-      <Map crimes={crimes} />
+      <MapSection crimes={crimes} />
     </div>
   );
 }

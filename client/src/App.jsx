@@ -1,11 +1,12 @@
 import './App.css';
-import CrimePreview from './CrimePreview';
-
+import ChartsSection from './components/data-charts/ChartsSection';
+import MapSection from './components/Map/MapSection';
 function App() {
 
   return (
     <>
-      <CrimePreview/>
+      <ChartsSection/>
+      <MapSection/>
     </>
   );
 }

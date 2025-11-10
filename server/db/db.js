@@ -246,6 +246,17 @@ class DB {
     const data = await db.readOne({ Quart: neighborhood });
     return data;
   }
+
+  /**
+   * Retrieves age-related poverty data for a specific neighborhood from the pauv-data collection.
+   * @param {string} neighborhood - The name of the neighborhood to retrieve data for
+   * @returns Poverty data for the specified neighborhood
+   */
+  async getPovertyAgeDataByNeighborhood(neighborhood) {
+    await db.setCollection('pauv-data');
+    const data = await db.readOne({ Quart: neighborhood });
+    return data;
+  }
 }
 
 export const db = new DB();

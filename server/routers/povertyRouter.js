@@ -12,8 +12,7 @@ import { db } from '../db/db.js';
  */
 povertyRouter.get('/income', async (req, res, next) => {
   try {
-    await db.setCollection('sfr-data');
-    const poverty = await db.readAll();
+    const poverty = await db.getPovertyIncomeData();
 
     const result = poverty.map(item => ({
       Quart: item.Quart,
@@ -47,10 +46,18 @@ povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
       'L\'Île-Bizard-Sainte-Geneviève', 'Mercier-Hochelaga-Maisonneuve', 'Montréal-Nord',
       'Ahuntsic-Cartierville', 'Agglomération de Montréal', 'Ville de Montréal'];
 
-    const neighborhood = req.params.neighborhood;
-    if (neighborhoods.includes(neighborhood)) {
-      await db.setCollection('sfr-data');
-      const item = await db.readOne({ Quart: neighborhood });
+    let neighborhood = req.params.neighborhood;
+    const isNeighborhoodInList = neighborhoods.find((n) => {
+      const isInList = n.toLowerCase() === neighborhood.toLowerCase();
+      // normalize neighborhood name, or else db query will fail
+      if(isInList) {
+        neighborhood = n;
+        return true;
+      }
+    });
+
+    if (isNeighborhoodInList) {
+      const item = await db.getPovertyIncomeDataByNeighborhood(neighborhood);
 
       const result = {
         Quart: item.Quart,
@@ -78,8 +85,7 @@ povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
  */
 povertyRouter.get('/household', async (req, res, next) => {
   try {
-    await db.setCollection('mpc-data');
-    const poverty = await db.readMany();
+    const poverty = await db.getPovertyHouseholdData();
     res.json(poverty);
   } catch (err) {
     console.error('Error in /api/poverty/household' + err); 
@@ -94,8 +100,7 @@ povertyRouter.get('/household', async (req, res, next) => {
  */
 povertyRouter.get('/age', async (req, res, next) => {
   try {
-    await db.setCollection('pauv-data');
-    const poverty = await db.readMany();
+    const poverty = await db.getPovertyAgeData();
     res.json(poverty);
   } catch (err) {
     console.error('Error in /poverty/age:', err);

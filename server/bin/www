@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+
+import app from '../api.mjs';
+import { db } from '../db/db.js';
+const port = process.env.Port || 3000;
+
+try{
+    console.log(`trying to connect on http://localhost:${port}`);
+    await db.connect('dev');
+}catch (e){
+    console.error('could not connect');
+    console.dir(e);
+    process.exit();
+}
+const server = app.listen(port, () => {
+  console.log(`Server listening on http://localhost:${port} !`);
+});
+
+
+const signals = ['SIGTERM', 'SIGINT'];
+signals.forEach((signal) => {
+  process.on(signal, () => {
+    console.debug(signal + ' signal received: closing HTTP server');
+    server.close(() => {
+      console.debug('HTTP server closed');
+    });
+  });
+});

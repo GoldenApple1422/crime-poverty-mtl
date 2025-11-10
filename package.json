@@ -1,0 +1,23 @@
+{
+  "name": "520-project-khayer-mian-tran",
+  "version": "1.0.0",
+  "description": "Poverty And Crime",
+  "main": "index.js",
+  "scripts": {
+    "test": "cd server && npm test",
+    "start": "cd server && node bin/www",
+    "dev": "cd server && node --watch bin/www",
+    "build": "cd client && npm install && npm run build && cd ../server && npm install",
+    "lint": "cd server && eslint .",
+    "seed": "cd server && node utils/seed.js"
+  },
+  "author": "Abdullah Mian, Tin Tran, Afsana Khayer",
+  "license": "ISC",
+  "devDependencies": {
+    "chai": "^6.2.0",
+    "chai-as-promised": "^8.0.2",
+    "csv-parse": "^6.1.0",
+    "mocha": "^11.7.4",
+    "xlsx": "^0.18.5"
+  }
+}

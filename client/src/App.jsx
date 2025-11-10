@@ -1,12 +1,12 @@
 import './App.css';
-import InteractiveMap from './components/Map/InteractiveMap';
 import ChartsSection from './components/data-charts/ChartsSection';
+import MapSection from './components/Map/MapSection';
 function App() {
 
   return (
     <>
       <ChartsSection/>
-      <InteractiveMap/>
+      <MapSection/>
     </>
   );
 }

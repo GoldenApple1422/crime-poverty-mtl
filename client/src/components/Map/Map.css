@@ -1,5 +1,5 @@
 .leaflet-container {
-  height: 80%;
+  height: 100%;
   flex: 2;
 }
 
@@ -21,3 +21,11 @@
   flex: 1;
 }
 
+.leaflet-control-layers-overlays {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+}

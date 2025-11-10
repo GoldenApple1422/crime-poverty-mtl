@@ -1,0 +1,38 @@
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+.map-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 65vw;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    padding-bottom: 0px;
+}
+
+.loading-message-container {
+    font-size: 1.2rem;
+    font-style: italic;
+    width: 100%;
+    height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-filter-section {
+    display: flex;
+    flex-direction: row;
+}

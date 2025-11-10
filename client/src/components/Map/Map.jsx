@@ -13,8 +13,9 @@ import MapMarker from './MapMarker';
  * Map component that displays a Leaflet map with crime markers and a heatmap layer.
  * @param {Array} crimes - Array of crime objects with coordinates.
  * @param {Array} center - Center coordinates for the map [latitude, longitude].
+ * @param {number} zoom - Zoom level for the map.
  */
-export default function Map({crimes, center}) {
+export default function Map({crimes, center, zoom}) {
 
   const attribution = 
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -24,7 +25,7 @@ export default function Map({crimes, center}) {
     <div className="ui-container">
       <MapContainer
         center={center}
-        zoom={15}
+        zoom={zoom}
         zoomControl={true}
         updateWhenZooming={false}
         updateWhenIdle={true}

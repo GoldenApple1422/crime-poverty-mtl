@@ -55,4 +55,23 @@ fieldset {
 .map-filter-section {
     display: flex;
     flex-direction: row;
+    gap: 3rem;
+    width: 85%;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .map-filter-section {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+legend {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 2.5rem;
 }

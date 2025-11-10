@@ -41,6 +41,7 @@ export default function HouseholdChart(){
     if (loading) return <p>Loading household poverty chart...</p>;
 
     // https://react-chartjs-2.js.org/examples/vertical-bar-chart
+    // https://www.chartjs.org/docs/latest/charts/bar.html
     const labels = povertyData.map(item => item.Quart)
     const totalHouseholds = povertyData.map(item => parseFloat(item["Ensemble des ménages en situation de pauvreté selon la MPC (MT)"]?.Pourcentage || 0));
     const rentingHouseholds = povertyData.map(item => parseFloat(item["Ménages locataires en situation de pauvreté selon la MPC (ML)"]?.Pourcentage || 0));

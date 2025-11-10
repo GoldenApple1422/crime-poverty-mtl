@@ -21,7 +21,6 @@ const customIcon = new Icon({
  */
 export default function MapMarker({ crime }) {
   const formattedDate = new Date(crime.DATE).toLocaleString();
-  const formattedQuart = crime.QUART.slice(0, 1).toUpperCase() + crime.QUART.slice(1).toLowerCase();
   return (
     <Marker
       icon={customIcon}
@@ -31,7 +30,6 @@ export default function MapMarker({ crime }) {
       <Popup>
         <p>{crime.CATEGORIE}</p>
         <p>{formattedDate}</p>
-        <p>{formattedQuart}</p>
       </Popup>
     </Marker>
   );

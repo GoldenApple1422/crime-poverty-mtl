@@ -95,6 +95,13 @@ export default function AgeChart(){
         
         <div>
             <AgeChartDescription/>
+            <label for="neighbourhoods">Choose A Neighbourhood:</label>
+            <select name="neighbourhoods" id="neighbourhoods">
+                <option value="apple">Apple</option>
+                <option value="banana">Banana</option>
+                <option value="orange">Orange</option>
+                <option value="grape">Grape</option>
+            </select>
             <Bar data = {data} options = {options} />
         </div>
     )

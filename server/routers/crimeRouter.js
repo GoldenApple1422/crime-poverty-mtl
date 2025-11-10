@@ -27,10 +27,11 @@ crimeRouter.get('/', async (req, res, next) => {
  */
 crimeRouter.get('/:crime', async (req, res, next) => {
   try {
+    const crimeTypes = ['Infractions entrainant la mort', 'Vol de véhicule à moteur', 'Méfait'];
     let crime = req.params.crime;
     const isCrimeInList = crimeTypes.find((c) => {
       const crimeInList = c.toLowerCase() === crime.toLowerCase();
-      // normalize crime name, otherwise db query will fail
+      // normalize crime name, or else db query will fail
       if(crimeInList) {
         crime = c;
         return true;

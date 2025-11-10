@@ -1,4 +1,4 @@
-import HouseholdChartDescription from "./HouseholdChartDescription";
+import AgeChartDescription from "./AgeChartDescription";
 import { useEffect, useState } from "react";
 import {
   Chart as ChartJS,
@@ -20,7 +20,7 @@ ChartJS.register(
   Legend
 );
 import fetchApi from "../fetch_api";
-export default function HouseholdChart(){
+export default function AgeChart(){
     const [povertyData, setPovertyData] = useState([]);
     const [loading, setLoading] = useState(false);
 
@@ -48,23 +48,43 @@ export default function HouseholdChart(){
     const adults = povertyData.map(item => parseFloat(item["MPC 24 à 44 ans"]?.Pourcentage || 0));
     const middleAgedAdults = povertyData.map(item => parseFloat(item["MPC 45 à 64 ans"]?.Pourcentage || 0));
     const senior65to84 = povertyData.map(item => parseFloat(item["MPC 65 à 84 ans"]?.Pourcentage || 0));
-    const senior85PLus = povertyData.map(item => parseFloat(item["MPC 85 ans et plus"]?.Pourcentage || 0));
+    const senior85Plus = povertyData.map(item => parseFloat(item["MPC 85 ans et plus"]?.Pourcentage || 0));
     const data = {
         labels,
         datasets: [
             {
                 label: 'By Total Population (%)',
-                data: totalHouseholds,
+                data: totalPopulation,
                 backgroundColor: 'rgba(123, 146, 161, 0.6)',
             },
             {
-                label: 'By Renting Households (%)',
-                data: rentingHouseholds,
+                label: 'By Teenagers (%)',
+                data: tennagers,
                 backgroundColor: 'rgba(60, 102, 104, 0.6)',
             },
             {
-                label: 'By Households With Children (%)',
-                data: childrenHouseholds,
+                label: 'By Young Adults (%)',
+                data: youngAdults,
+                backgroundColor: 'rgba(84, 221, 166, 0.6)',
+            },
+            {
+                label: 'By Adults (%)',
+                data: adults,
+                backgroundColor: 'rgba(84, 221, 166, 0.6)',
+            },
+            {
+                label: 'By Middle Aged Adults (%)',
+                data: middleAgedAdults,
+                backgroundColor: 'rgba(84, 221, 166, 0.6)',
+            },
+            {
+                label: 'By Seniors from 65 to 84 Years old (%)',
+                data: senior65to84,
+                backgroundColor: 'rgba(84, 221, 166, 0.6)',
+            },
+            {
+                label: 'By Seniors 85+ years old (%)',
+                data: senior85Plus,
                 backgroundColor: 'rgba(84, 221, 166, 0.6)',
             }
         ]
@@ -74,7 +94,7 @@ export default function HouseholdChart(){
     return (
         
         <div>
-            <HouseholdChartDescription/>
+            <AgeChartDescription/>
             <Bar data = {data} options = {options} />
         </div>
     )

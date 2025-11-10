@@ -48,7 +48,7 @@ describe('GET api/poverty/household', () => {
   it('should respond with a json array', async () => {
     const resp = await request(app).get('/api/poverty/household');
     expect(stubSetCollection.calledOnce).to.be.true;
-    expect(stubReadMany.calledOnce).to.be.true;
+    expect(stubReadAll.calledOnce).to.be.true;
     expect(resp.body).to.deep.equal([getMockData()]);
   });
   it('should respond with a status code 200', async () => {
@@ -70,7 +70,7 @@ describe('GET api/poverty/age', () => {
   it('should respond with a json array', async () => {
     const resp = await request(app).get('/api/poverty/age');
     expect(stubSetCollection.calledOnce).to.be.true;
-    expect(stubReadMany.calledOnce).to.be.true;
+    expect(stubReadAll.calledOnce).to.be.true;
     expect(resp.body).to.deep.equal([getMockData()]);
   });
   it('should respond with a status code 200', async () => {

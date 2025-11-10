@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Map from './components/Map';
 
 /**
  * CrimePreview component
@@ -14,8 +15,8 @@ export default function CrimePreview() {
       .then(res => res.json())
       .then(data => {
         //show only first 3 records
-        setCrimes(data.slice(0, 3));
-        console.log(crimes);
+        setCrimes(data);
+        console.log(data.slice(0, 3));
         setLoading(false);
       })
       .catch(err => {
@@ -30,12 +31,13 @@ export default function CrimePreview() {
     <div>
       <h2>Crime Preview</h2>
       <ul>
-        {crimes.map((crime, index) => (
+        {crimes.slice(0, 3).map((crime, index) => (
           <li key={index}>
             {crime.CATEGORIE} — {new Date(crime.DATE).toLocaleDateString()}
           </li>
         ))}
       </ul>
+      <Map crimes={crimes} />
     </div>
   );
 }

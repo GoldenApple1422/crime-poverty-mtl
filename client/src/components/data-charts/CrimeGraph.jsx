@@ -141,7 +141,7 @@ function getOptions(){
             beginAtZero: true,
             title: {
                 display: true,
-                text: 'Percentage (%)',
+                text: 'Count',
                 color: '#e7e1e1ff',
             },
             ticks: { color: '#e7e1e1ff',}

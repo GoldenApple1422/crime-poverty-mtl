@@ -1,12 +1,12 @@
 import './App.css'
-import CrimePreview from './CrimePreview'
-import ChartsSection from './data-charts/ChartsSection'
+import InteractiveMap from './InteractiveMap'
+import ChartsSection from './components/data-charts/ChartsSection'
 function App() {
 
   return (
     <>
-      <CrimePreview/>
       <ChartsSection/>
+      <InteractiveMap/>
     </>
   );
 }

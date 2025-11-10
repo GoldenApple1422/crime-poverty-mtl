@@ -22,6 +22,7 @@ export default function ChartsSection(){
     ];
     return (
         <div id = "chart-section">
+            
             <div style={{ display: "flex"}}>
                  {povCharts.map((chart, index)=>(
                     <button key={index} onClick={() => setPovChartIdx(index)}>
@@ -29,8 +30,8 @@ export default function ChartsSection(){
                     </button>
                  ))}
             </div>
-            <CrimeGraph/>
             <div>{povCharts[currentPovChartIdx].chart}</div>
+            <CrimeGraph/>
         </div>
     )
 }

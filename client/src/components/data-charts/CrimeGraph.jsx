@@ -22,7 +22,7 @@ ChartJS.register(
   Legend
 );
 
-import fetchApi from "../fetch_api";
+import fetchApi from "../../fetch_api";
 export default function HouseholdChart(){
     const [crimePerMonth, setCrimePerMonth] = useState([]);
     const [loading, setLoading] = useState(false);

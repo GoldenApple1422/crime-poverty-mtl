@@ -6,7 +6,7 @@ import MapSection from './components/Map/MapSection';
  * Fetches a small sample of crime data and displays it.
  * Used to verify full-stack connectivity.
  */
-export default function CrimePreview() {
+export default function InteractiveMap() {
   const [crimes, setCrimes] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -27,15 +27,6 @@ export default function CrimePreview() {
     
   return (
     <div>
-      <h2>Crime Preview</h2>
-      <ul>
-        {/* show only first 3 records */}
-        {crimes.slice(0, 3).map((crime, index) => 
-          <li key={index}>
-            {crime.CATEGORIE} — {new Date(crime.DATE).toLocaleDateString()}
-          </li>
-        )}
-      </ul>
       <MapSection crimes={crimes} />
     </div>
   );

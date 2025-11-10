@@ -19,7 +19,7 @@ ChartJS.register(
   Tooltip,
   Legend
 );
-import fetchApi from "../fetch_api";
+import fetchApi from "../../fetch_api";
 export default function IncomeChart(){
     const [povertyData, setPovertyData] = useState([]);
     const [loading, setLoading] = useState(false);

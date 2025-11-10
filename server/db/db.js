@@ -201,6 +201,51 @@ class DB {
     });
     return crimes;
   }
+
+  /**
+   * Retrieves age-related poverty data from the pauv-data collection.
+   * Credits to Afsana Khayer for the original implementation
+   * @returns Array of poverty data by age group
+   */
+  async getPovertyAgeData() {
+    await db.setCollection('pauv-data');
+    const data = await db.readAll();
+    return data;
+  }
+
+  /**
+   * Retrieves household poverty data from the mpc-data collection.
+   * Credits to Afsana Khayer for the original implementation
+   * @returns Array of poverty data by household
+   */
+  async getPovertyHouseholdData() {
+    await db.setCollection('mpc-data');
+    const data = await db.readAll();
+    return data;
+  }
+
+  /**
+   * Retrieves income-related poverty data from the sfr-data collection.
+   * Credits to Afsana Khayer for the original implementation
+   * @returns Array of poverty data by income
+   */
+  async getPovertyIncomeData() {
+    await db.setCollection('sfr-data');
+    const data = await db.readAll();
+    return data;
+  }
+
+  /**
+   * Retrieves income-related poverty data for a specific neighborhood from the sfr-data collection.
+   * Credits to Afsana Khayer for the original implementation
+   * @param {string} neighborhood - The name of the neighborhood to retrieve data for
+   * @returns Poverty data for the specified neighborhood
+   */
+  async getPovertyIncomeDataByNeighborhood(neighborhood) {
+    await db.setCollection('sfr-data');
+    const data = await db.readOne({ Quart: neighborhood });
+    return data;
+  }
 }
 
 export const db = new DB();

@@ -16,11 +16,8 @@ povertyRouter.get('/income', async (req, res, next) => {
 
     const result = poverty.map(item => ({
       Quart: item.Quart,
-      'PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 
-      item['PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'],
-      'PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 
-      item['PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'],
-      'Personnes autochtones sous le SFR-ApI': item['Personnes autochtones sous le SFR-ApI']
+      'Population totale sous le SFR-ApI': 
+      item['Population totale sous le SFR-ApI'],
     }));
 
     res.json(result);

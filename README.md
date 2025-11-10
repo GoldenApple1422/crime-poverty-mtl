@@ -83,3 +83,4 @@ node bin/www
 * **Supertest**: Used to mock our express app
 * **React-leaflet**: Used for the map showcasing the crime data around Montreal
 * **Leaflet.heat**: Used alongside React-leaflet to display a heatmap
+* **Nominatim**: Used to get coordinates given an address

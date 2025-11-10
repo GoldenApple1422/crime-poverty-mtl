@@ -1,5 +1,5 @@
-import './App.css'
-import CrimePreview from './CrimePreview'
+import './App.css';
+import CrimePreview from './CrimePreview';
 
 function App() {
 
@@ -7,7 +7,7 @@ function App() {
     <>
       <CrimePreview/>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

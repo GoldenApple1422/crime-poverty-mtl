@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Map from './Map';
 import './MapSection.css';
+import MapCrimeFilter from './MapCrimeFilter';
 
 export default function MapSection() {
   const [data, setData] = useState([]);
@@ -34,22 +35,7 @@ export default function MapSection() {
         
 
         <section className="map-filter-section">
-          <label htmlFor="filter">
-            Filter by Crime Category:
-          </label>
-          <select
-            name="filter"
-            id="filter"
-            onChange={(e) => {
-              fetchData(e.target.value);
-            }}
-          >
-            <option value="default" selected disabled>Select a filter</option>
-            <option value="Infractions entrainant la mort">Infractions entrainant la mort</option>
-            <option value="Vol de véhicule à moteur">Vol de véhicule à moteur</option>
-            <option value="Méfait">Méfait</option>
-            <option value="">All</option>
-          </select>
+          <MapCrimeFilter fetchData={fetchData} />
         </section>
 
         {error && <p className="error">{error}</p>}

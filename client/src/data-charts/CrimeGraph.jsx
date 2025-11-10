@@ -26,42 +26,53 @@ import fetchApi from "../fetch_api";
 export default function HouseholdChart(){
     const [crimePerMonth, setCrimePerMonth] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [selectedCrimeType, setSelectedCrimeType] = useState("AllCrimes");
 
     useEffect(() => {
-    setLoading(true);
-    fetchApi('api/crimes')
-        .then(data => {
-            const crimeCountByMonth = {};
+        if (selectedCrimeType === "default") return;
 
-            data.forEach(crime => {
-                const date = new Date(crime.DATE);
-                if (!isNaN(date)) {
-                    const month = date.getMonth();
-                    const year = date.getFullYear();
-                    const key = `${year}-${month + 1}`;
+        setLoading(true);
 
-                    if (!crimeCountByMonth[key]) {
-                        crimeCountByMonth[key] = 0;
+        const endpoint =
+            selectedCrimeType === "AllCrimes"
+            ? "api/crimes"
+            //encoding so the url isnt corrupted
+            : `api/crimes/${encodeURIComponent(selectedCrimeType)}`;
+
+        fetchApi(endpoint)
+            .then(data => {
+                const crimeCountByMonth = {};
+
+
+                data.forEach(crime => {
+                    const date = new Date(crime.DATE);
+                    if (!isNaN(date)) {
+                        const month = date.getMonth();
+                        const year = date.getFullYear();
+                        const key = `${year}-${month + 1}`;
+
+                        if (!crimeCountByMonth[key]) {
+                            crimeCountByMonth[key] = 0;
+                        }
+                        crimeCountByMonth[key] += 1;
                     }
-                    crimeCountByMonth[key] += 1;
-                }
+                });
+
+                // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries
+                const crimePerMonthArray = Object.entries(crimeCountByMonth).map(([month, count]) => ({
+                    month,
+                    count
+                }));
+
+                setCrimePerMonth(crimePerMonthArray);
+                console.log("Crime per month:", crimePerMonthArray);
+                setLoading(false);
+            })
+            .catch(error => {
+                console.log("Error: ", error);
+                setLoading(false);
             });
-
-            // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries
-            const crimePerMonthArray = Object.entries(crimeCountByMonth).map(([month, count]) => ({
-                month,
-                count
-            }));
-
-            setCrimePerMonth(crimePerMonthArray);
-            console.log("Crime per month:", crimePerMonthArray);
-            setLoading(false);
-        })
-        .catch(error => {
-            console.log("Error: ", error);
-            setLoading(false);
-        });
-}, []);
+    }, [selectedCrimeType]);
 
     if (loading) return <p>Loading household poverty chart...</p>;
 
@@ -88,6 +99,20 @@ export default function HouseholdChart(){
         
         <div>
             <CrimeGraphDescription/>
+            <label for="neighbourhoods">Choose a Neighbourhood:</label>
+                <select
+                name="neighbourhoods"
+                id="neighbourhoods"
+                value={selectedCrimeType}
+                onChange={(e) => setSelectedCrimeType(e.target.value)}
+                >
+
+                <option value="default">--Select A Crime Type--</option>
+                <option value="AllCrimes">All Crimes</option>
+                <option value="Infractions entrainant la mort">Infractions entrainant la mort</option>
+                <option value="Vol de véhicule à moteur">Vol de véhicule à moteur</option>
+                <option value="Méfait">Méfait</option>
+            </select>
             <Line data = {data} options = {options} />
         </div>
     )

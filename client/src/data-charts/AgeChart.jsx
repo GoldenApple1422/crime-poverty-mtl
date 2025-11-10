@@ -21,7 +21,7 @@ ChartJS.register(
 );
 import fetchApi from "../fetch_api";
 export default function HouseholdChart(){
-    const [ageData, setAgeData] = useState([]);
+    const [povertyData, setPovertyData] = useState([]);
     const [loading, setLoading] = useState(false);
 
     useEffect(()=>{
@@ -42,15 +42,18 @@ export default function HouseholdChart(){
 
     // https://react-chartjs-2.js.org/examples/vertical-bar-chart
     const labels = povertyData.map(item => item.Quart)
-    const totalHouseholds = povertyData.map(item => parseFloat(item["Ensemble des ménages en situation de pauvreté selon la MPC (MT)"]?.Pourcentage || 0));
-    const rentingHouseholds = povertyData.map(item => parseFloat(item["Ménages locataires en situation de pauvreté selon la MPC (ML)"]?.Pourcentage || 0));
-    const childrenHouseholds = povertyData.map(item => parseFloat(item["Ménages avec enfants en situation de pauvreté selon la MPC (ME)"]?.Pourcentage || 0));
-
+    const totalPopulation = povertyData.map(item => parseFloat(item["MPC population totale"]?.Pourcentage || 0));
+    const tennagers = povertyData.map(item => parseFloat(item["MPC 12 à 18 ans"]?.Pourcentage || 0));
+    const youngAdults = povertyData.map(item => parseFloat(item["MPC 18 à 24 ans"]?.Pourcentage || 0));
+    const adults = povertyData.map(item => parseFloat(item["MPC 24 à 44 ans"]?.Pourcentage || 0));
+    const middleAgedAdults = povertyData.map(item => parseFloat(item["MPC 45 à 64 ans"]?.Pourcentage || 0));
+    const senior65to84 = povertyData.map(item => parseFloat(item["MPC 65 à 84 ans"]?.Pourcentage || 0));
+    const senior85PLus = povertyData.map(item => parseFloat(item["MPC 85 ans et plus"]?.Pourcentage || 0));
     const data = {
         labels,
         datasets: [
             {
-                label: 'By All Households (%)',
+                label: 'By Total Population (%)',
                 data: totalHouseholds,
                 backgroundColor: 'rgba(123, 146, 161, 0.6)',
             },

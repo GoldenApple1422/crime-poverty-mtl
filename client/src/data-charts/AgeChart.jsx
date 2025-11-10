@@ -33,7 +33,8 @@ export default function AgeChart(){
         const endpoint =
             selectedNeighbourhood === "AllNeigbourhoods"
             ? "api/poverty/age"
-            : `api/poverty/age/${selectedNeighbourhood}`;
+            //encoding so the url isnt corrupted
+            : `api/poverty/age/${encodeURIComponent(selectedNeighbourhood)}`;
 
         fetchApi(endpoint)
             .then((data) => {

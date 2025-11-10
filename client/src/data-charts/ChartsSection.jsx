@@ -1,6 +1,7 @@
 import HouseholdChart from './HouseholdChart.jsx'
 import AgeChart from './AgeChart.jsx';
 import IncomeChart from './IncomeChart.jsx'
+import CrimeGraph from './CrimeGraph.jsx'
 import {useState} from 'react';
 import './chart-style.css';
 export default function ChartsSection(){
@@ -28,6 +29,7 @@ export default function ChartsSection(){
                     </button>
                  ))}
             </div>
+            <CrimeGraph/>
             <div>{povCharts[currentPovChartIdx].chart}</div>
         </div>
     )

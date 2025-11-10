@@ -13,7 +13,7 @@ fieldset {
     border: 1px solid #ccc;
     border-radius: 5px;
     width: 65vw;
-    height: 85vh;
+    height: 90vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -27,6 +27,19 @@ fieldset {
     flex-direction: column;
     gap: 0.5rem;
     width: 100%;
+}
+
+.address-search-control {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+.filter-control {
+    flex: 1;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 5px;
 }
 
 .loading-message-container {

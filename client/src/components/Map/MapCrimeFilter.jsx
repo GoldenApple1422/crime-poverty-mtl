@@ -14,8 +14,9 @@ export default function MapCrimeFilter({ fetchData }) {
         onChange={(e) => {
           fetchData(e.target.value);
         }}
+        className="filter-control"
       >
-        <option value="default" selected disabled>Select a filter</option>
+        <option value="default" selected disabled>-- Select a filter --</option>
         <option value="Infractions entrainant la mort">Infractions entrainant la mort</option>
         <option value="Vol de véhicule à moteur">Vol de véhicule à moteur</option>
         <option value="Méfait">Méfait</option>

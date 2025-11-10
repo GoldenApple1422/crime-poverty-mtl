@@ -12,8 +12,9 @@ import MapMarker from './MapMarker';
 /**
  * Map component that displays a Leaflet map with crime markers and a heatmap layer.
  * @param {Array} crimes - Array of crime objects with coordinates.
+ * @param {Array} center - Center coordinates for the map [latitude, longitude].
  */
-export default function Map({crimes}) {
+export default function Map({crimes, center}) {
 
   const attribution = 
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -22,14 +23,14 @@ export default function Map({crimes}) {
   return (
     <div className="ui-container">
       <MapContainer
-        center={[45.5, -73.6]}
-        zoom={12}
+        center={center}
+        zoom={15}
         zoomControl={true}
         updateWhenZooming={false}
         updateWhenIdle={true}
         preferCanvas={true}
-        minZoom={10}
-        maxZoom={16}
+        minZoom={12}
+        maxZoom={18}
       >
         {/* https://react-leaflet.js.org/docs/example-layers-control */}
         <LayersControl position="topright">

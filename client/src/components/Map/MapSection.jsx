@@ -2,14 +2,20 @@ import { useState } from 'react';
 import Map from './Map';
 import './MapSection.css';
 import MapCrimeFilter from './MapCrimeFilter';
+import AddressSearchSection from './AddressSearchSection';
 
+/**
+ * MapSection component that encapsulates the map and its filtering controls.
+ */
 export default function MapSection() {
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [address, setAddress] = useState('');
-  // // Default to Montreal coords
+  // Default to Montreal coords
   const [center, setCenter] = useState([45.5, -73.6]);
+  // Default zoom level
+  const [zoom, setZoom] = useState(12);
 
   async function fetchData(filter) {
     setIsLoading(true);
@@ -40,6 +46,7 @@ export default function MapSection() {
         throw new Error('Invalid response from server, no data found');
       }
       setCenter(results);
+      setZoom(16);
     } catch(error) {
       setError(`Error while fetching coordinates: ${error.message}`);
     } finally {
@@ -49,45 +56,26 @@ export default function MapSection() {
 
   return (
     <section className="map-section">
+
       <h2>Map</h2>
+
       <fieldset>
         <legend className="map-filter-legend">
           Filter Options:
         </legend>
         
-
         <section className="map-filter-section">
-          <div className="map-filter-control">
-            <label htmlFor="address-search">
-              Search by Address
-            </label>
-            <div className="address-search-control">
-              <form onSubmit={(e) => handleAddressSearch(e)}>
-                <input
-                  name="address-search"
-                  type="text"
-                  placeholder="Enter Address Here"
-                  className="filter-control"
-                  onChange={(e) => setAddress(e.target.value)}
-                />
-                <button
-                  htmlFor="address-search"
-                  type="submit"
-                >
-                  Enter
-                </button>
-              </form>
-            </div>
-          </div>
+          <AddressSearchSection handleAddressSearch={handleAddressSearch} setAddress={setAddress} />
           <MapCrimeFilter fetchData={fetchData} />
         </section>
 
         {error && <p className="error">{error}</p>}
         {!error && (isLoading 
           ? <div className="loading-message-container"><p>Loading map data...</p></div>
-          : <Map crimes={data} center={center} />
+          : <Map crimes={data} center={center} zoom={zoom} />
         )}
       </fieldset>
+
     </section>
   );
 }

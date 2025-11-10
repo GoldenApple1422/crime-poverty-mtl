@@ -8,7 +8,7 @@ function App() {
       <CrimePreview/>
       <ChartsSection/>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

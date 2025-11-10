@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import MapSection from './components/Map/MapSection';
+import MapSection from './MapSection';
 
 /**
  * CrimePreview component

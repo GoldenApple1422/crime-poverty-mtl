@@ -74,7 +74,7 @@ export default function HouseholdChart(){
             });
     }, [selectedCrimeType]);
 
-    if (loading) return <p>Loading household poverty chart...</p>;
+    if (loading) return <p>Loading Crime Chart...</p>;
 
     // https://www.chartjs.org/docs/latest/charts/line.html
     const labels = [

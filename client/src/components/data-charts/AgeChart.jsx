@@ -74,37 +74,37 @@ export default function AgeChart(){
       {
         label: 'By Total Population (%)',
         data: totalPopulation,
-        backgroundColor: 'rgba(123, 146, 161, 0.6)',
+        backgroundColor: 'rgba(120, 115, 208, 0.6)',
       },
       {
         label: 'By Teenagers (%)',
         data: tennagers,
-        backgroundColor: 'rgba(60, 102, 104, 0.6)',
+        backgroundColor: 'rgba(69, 26, 72, 0.6)',
       },
       {
         label: 'By Young Adults (%)',
         data: youngAdults,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(39, 44, 91, 0.6)',
       },
       {
         label: 'By Adults (%)',
         data: adults,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(165, 125, 200, 0.6)',
       },
       {
         label: 'By Middle Aged Adults (%)',
         data: middleAgedAdults,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(115, 38, 203, 0.6)',
       },
       {
         label: 'By Seniors from 65 to 84 Years old (%)',
         data: senior65to84,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(19, 70, 50, 0.6)',
       },
       {
         label: 'By Seniors 85+ years old (%)',
         data: senior85Plus,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(32, 160, 109, 0.6)',
       }
     ]
   };

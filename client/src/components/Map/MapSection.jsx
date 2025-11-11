@@ -12,10 +12,12 @@ export default function MapSection() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [address, setAddress] = useState('');
+  const defaultMTLCoords = [45.5, -73.6];
   // Default to Montreal coords
-  const [center, setCenter] = useState([45.5, -73.6]);
+  const [center, setCenter] = useState(defaultMTLCoords);
   // Default zoom level
-  const [zoom, setZoom] = useState(12);
+  const defaultZoom = 12;
+  const [zoom, setZoom] = useState(defaultZoom);
 
   async function fetchData(filter) {
     setIsLoading(true);
@@ -38,7 +40,12 @@ export default function MapSection() {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
-    
+    if(!address.trim()) {
+      setCenter(defaultMTLCoords);
+      setZoom(defaultZoom);
+      setIsLoading(false);
+      return;
+    }
     try {
       const response = await fetch(`/coords/${address}`);
       const results = await response.json();

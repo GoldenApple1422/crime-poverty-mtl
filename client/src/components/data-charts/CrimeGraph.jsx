@@ -100,7 +100,7 @@ export default function HouseholdChart(){
         
     <div>
       <CrimeGraphDescription/>
-      <label htmlFor="neighbourhoods">Choose a Neighbourhood:</label>
+      <label htmlFor="neighbourhoods">Choose Crime Type:</label>
       <select
         name="neighbourhoods"
         id="neighbourhoods"

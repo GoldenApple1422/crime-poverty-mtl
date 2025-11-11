@@ -3,7 +3,7 @@ export default function IncomeChartDescription(){
     <section>
       <h2> Poverty by Income in Montreal</h2>
       {/* eslint-disable-next-line max-len */}
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+      <p>A chart showing the proportion (%) of Montreal’s population living below the Low Income Threshold (SFR-ApI) by neighbourhood. It compares overall poverty levels across the city. For example, in Anjou, 7% of the total population lives below the SFR-ApI, indicating that about one in fourteen residents experience low income conditions according to this measure.</p>
     </section>
   );
 }

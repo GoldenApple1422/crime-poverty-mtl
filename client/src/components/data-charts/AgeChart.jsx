@@ -143,7 +143,7 @@ export default function AgeChart(){
         <option value="Le Plateau-Mont-Royal">Le Plateau-Mont-Royal</option>
         <option value="Le Sud-Ouest">Le Sud-Ouest</option>
         {/* eslint-disable-next-line react/no-unescaped-entities */}
-        <option value="L'Île-Bizard–Sainte-Geneviève">L'Île-Bizard–Sainte-Geneviève</option>
+        <option value="L'Île-Bizard–Sainte-Geneviève">L'Île-Bizard-Sainte-Geneviève</option>
         <option value="Mercier-Hochelaga-Maisonneuve">Mercier-Hochelaga-Maisonneuve</option>
         <option value="Montréal-Nord">Montréal-Nord</option>
         <option value="Ahuntsic-Cartierville">Ahuntsic-Cartierville</option>

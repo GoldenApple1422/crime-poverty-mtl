@@ -7,8 +7,7 @@ export default function Header() {
           width={200}
           className="fit-picture"
           src="../../../../dist/logo.png"
-          alt="Justice scale with a boxing glove on one side and money on the other 
-          with the text Poverty & Crime in Montreal"
+          alt="Justice scale with a boxing glove on one side and money on the other"
         />  
         <div>
           <h1>Poverty & Crime in Montreal</h1>  

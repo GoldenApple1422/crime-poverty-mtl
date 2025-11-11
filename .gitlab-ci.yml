@@ -60,11 +60,8 @@ build-frontend:
   stage: build
   script:
     - cd client && npm run build
-  only:
-    refs:
-      - main
-      - master
-      - staging
+    # https://github.com/siddharthkp/bundlesize2
+    - cd ../ && npx bundlesize2
   artifacts:
     expire_in: 1 days
     when: on_success

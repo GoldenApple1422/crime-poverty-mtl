@@ -60,6 +60,7 @@ build-frontend:
   stage: build
   script:
     - cd client && npm run build
+    - cd ../ && npm run bundlesize
   only:
     refs:
       - main

@@ -61,11 +61,6 @@ build-frontend:
   script:
     - cd client && npm run build
     - cd ../ && npm run bundlesize
-  only:
-    refs:
-      - main
-      - master
-      - staging
   artifacts:
     expire_in: 1 days
     when: on_success

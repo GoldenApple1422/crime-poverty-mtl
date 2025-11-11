@@ -3,7 +3,7 @@ export default function HouseholdChartDescription(){
     <section>
       <h2> Poverty by Household Types in Montreal</h2>
       {/* eslint-disable-next-line max-len */}
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+      <p>A chart showing the poverty rates (%) of Montrealers by neighbourhood, categorized by household type. It presents data for all households, as well as for renter households and households with children. For example, in the Verdun neighbourhood, 11% of all households live below the poverty line according to Montreal’s Market Basket Measure (MBM), meaning that 11% of Verdun households experience poverty and are likely facing challenges related to housing affordability and basic needs.</p>
     </section>
   );
 }

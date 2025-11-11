@@ -17,12 +17,13 @@ describe('GET api/poverty/income', () => {
     restoreStub();
   });
 
-  // it('should respond with a json array', async () => {
-  //   const resp = await request(app).get('/api/poverty/income');
-  //   expect(stubSetCollection.calledOnce).to.be.true;
-  //   expect(stubReadAll.calledOnce).to.be.true;
-  //   expect(resp.body).to.deep.equal([getMockData()]);
-  // });
+  it('should respond with a json array', async () => {
+    const resp = await request(app).get('/api/poverty/income');
+    expect(stubSetCollection.calledOnce).to.be.true;
+    expect(stubReadAll.calledOnce).to.be.true;
+    // Expected to return [{Quart: Anjou}]
+    expect(resp.body[0]['Quart']).to.equal(getMockData()['Quart']);
+  });
   it('should respond with a status code 200', async () => {
     const resp = await request(app).get('/api/poverty/income');
     expect(resp.statusCode).to.equal(200);

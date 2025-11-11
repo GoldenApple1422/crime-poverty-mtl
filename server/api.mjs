@@ -5,7 +5,6 @@ import swaggerUi from 'swagger-ui-express';
 import swaggerJSDoc from 'swagger-jsdoc';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { get } from 'http';
 const app = express();
 
 // app.js
@@ -15,14 +14,10 @@ const swaggerDefinition = {
     title: '520 Web Project',
     version: '1.0.0',
     description:
-      'This is a REST API application made with Express. It retrieves data from JSONPlaceholder.',
+      'Backend API for a web application that explores the correlation between crime and poverty in Montreal.',
     license: {
       name: 'Licensed Under MIT',
       url: 'https://spdx.org/licenses/MIT.html',
-    },
-    contact: {
-      name: 'JSONPlaceholder',
-      url: 'https://jsonplaceholder.typicode.com',
     },
   },
   servers: [
@@ -37,7 +32,10 @@ const __dirname = path.dirname(__filename);
 
 const options = {
   swaggerDefinition,
-  apis: [path.join(__dirname, 'routers', '*.js')],
+  apis: [
+    path.join(__dirname, 'routers', '*.js'),
+    path.join(__dirname, 'api.mjs')
+  ],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
@@ -51,7 +49,43 @@ app.use(express.static('../client/dist'));
 app.use('/api/crimes', crimeRouter);
 app.use('/api/poverty', povertyRouter);
 
-// Makes a request to Nominatim API to get coordinates for a given address
+/**
+ * @swagger
+ * /coords/{address}:
+ *   get:
+ *     summary: Get geographic coordinates for a given address
+ *     description: >
+ *       Uses the [Nominatim OpenStreetMap API](https://nominatim.org/release-docs/develop/api/Search/)
+ *       to fetch the coordinates of a given address in Montreal, Canada.  
+ *       Coordinates are returned in `[latitude, longitude]` format (as required by Leaflet).
+ *     parameters:
+ *       - in: path
+ *         name: address
+ *         required: true
+ *         description: Street address to geocode (e.g., "17 Strada Pictor Alexandru Romano, Bukarest")
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Coordinates successfully retrieved
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: number
+ *               example: [45.508888, -73.561668]
+ *       500:
+ *         description: Failed to fetch coordinates from the Nominatim API
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: Failed to fetch coordinates
+ */
 app.get('/coords/:address', async (req, res) => {
   try {
     const address = req.params.address;

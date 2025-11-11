@@ -5,6 +5,7 @@ import swaggerUi from 'swagger-ui-express';
 import swaggerJSDoc from 'swagger-jsdoc';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { get } from 'http';
 const app = express();
 
 // app.js
@@ -52,31 +53,10 @@ app.use('/api/poverty', povertyRouter);
 
 // Makes a request to Nominatim API to get coordinates for a given address
 app.get('/coords/:address', async (req, res) => {
-  if(!req.params.address || req.params.address.trim() === '') {
-    return res.status(400).json({ error: 'Address parameter is required' });
-  }
   try {
     const address = req.params.address;
-    // https://developer.mozilla.org/
-    // en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent
-    const encodedAddress = encodeURIComponent(address);
-    // https://stackoverflow.com/
-    // questions/8180623/which-are-the-best-geo-coding-apis-available-for-free
-    const baseUrl = 'https://nominatim.openstreetmap.org/search?country=Canada&city=Montreal';
-    // https://nominatim.org/release-docs/develop/api/Search/#endpoint
-    const additionalParams = `&format=geocodejson&street=${encodedAddress}&limit=1`;
-    const response =
-          await fetch(`${baseUrl}${additionalParams}`, {
-            // https://operations.osmfoundation.org/policies/nominatim
-            headers: {
-              'User-Agent': '520-project-khayer-mian-tran/1.0'
-            }
-          });
-    if(!response.ok) {
-      throw new Error(`Nominatim API request failed with status ${response.status}`);
-    }
-    const results = await response.json();
-    const coords = results['features'][0]['geometry']['coordinates'];
+    // Set to app.getCoordinates so it can be mocked for testing
+    const coords = await app.getCoordinates(address);
     // Coordinates are in [longitude, latitude] format by default
     // Reverse to [latitude, longitude] because Leaflet expects that format
     res.json(coords.reverse());
@@ -85,6 +65,38 @@ app.get('/coords/:address', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch coordinates' });
   }
 });
+
+/**
+ * Does a fetch request to the Nominatim API to get the coordinates for a given address
+ * @param {string} address - The address to get the coordinates for
+ * @returns The coordinates as [longitude, latitude]
+ */
+async function getCoordinates(address) {
+  // https://developer.mozilla.org/
+  // en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent
+  const encodedAddress = encodeURIComponent(address);
+  // https://stackoverflow.com/
+  // questions/8180623/which-are-the-best-geo-coding-apis-available-for-free
+  const baseUrl = 'https://nominatim.openstreetmap.org/search?country=Canada&city=Montreal';
+  // https://nominatim.org/release-docs/develop/api/Search/#endpoint
+  const additionalParams = `&format=geocodejson&street=${encodedAddress}&limit=1`;
+  const response =
+        await fetch(`${baseUrl}${additionalParams}`, {
+          // https://operations.osmfoundation.org/policies/nominatim
+          headers: {
+            'User-Agent': '520-project-khayer-mian-tran/1.0'
+          }
+        });
+  if(!response.ok) {
+    throw new Error(`Nominatim API request failed with status ${response.status}`);
+  }
+  const results = await response.json();
+  const coords = results['features'][0]['geometry']['coordinates'];
+  return coords;
+}
+
+// Set for testing purposes
+app.getCoordinates = getCoordinates;
 
 // 404 handler for unmatched routes
 app.use((req, res) => {

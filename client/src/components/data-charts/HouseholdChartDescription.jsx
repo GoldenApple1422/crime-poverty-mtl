@@ -3,7 +3,7 @@ export default function HouseholdChartDescription(){
     <section>
       <h2> Poverty by Household Types in Montreal</h2>
       {/* eslint-disable-next-line max-len */}
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+      <p>A chart showing the poverty rates (%) of Montrealers by neighbourhoods according to their household types. It shows stats by all households, then dividing by renting households and by households with children. For example, the Verdun neighbourhood has 11% of all of its households under the SFR (Seuil de faible Revenue) of Montreal, which indicates that 11% of all households in Verdun are currently suffering or affected by poverty.  </p>
     </section>
   );
 }

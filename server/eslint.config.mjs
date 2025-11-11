@@ -63,7 +63,6 @@ export default [
       'comma-spacing': ['error', { 'before': false, 'after': true }],
       'comma-style': ['error', 'last'],
       'brace-style': ['error'],
-      'max-len': ['error', 100],
       'no-inline-comments': 'error',
       'no-tabs': 'error',
       'quotes': ['error', 'single', {'allowTemplateLiterals': true}],

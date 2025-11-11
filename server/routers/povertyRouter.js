@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 import express from 'express';
 const povertyRouter = express.Router();
 import { db } from '../db/db.js';
@@ -6,9 +7,36 @@ import { db } from '../db/db.js';
 
 
 /**
- * @route GET /poverty/income
- * @description Retrieves income related poverty data for all neighborhoods.
- * @returns List of poverty records with data including 2021.
+ * @swagger
+ * /income:
+ *   get:
+ *     summary: Retrieve income-related poverty data for all neighborhoods
+ *     description: Returns a list of poverty records including 2021 data.
+ *     responses:
+ *       200:
+ *         description: A JSON array of poverty records
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   Quart:
+ *                     type: string
+ *                     description: Name of the neighborhood
+ *                   Population totale sous le SFR-ApI:
+ *                     type: number
+ *                     description: Total population under the SFR-ApI
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 povertyRouter.get('/income', async (req, res, next) => {
   try {
@@ -28,10 +56,57 @@ povertyRouter.get('/income', async (req, res, next) => {
 });
 
 /**
- * @route GET /poverty/income/:neighborhood
- * @param {string} neighborhood - Name of the neighborhood to filter by.
- * @description Retrieves income after tax poverty data for a specific neighborhood.
- * @returns Poverty indicators for the selected neighborhood.
+ * @swagger
+ * /income/{neighborhood}:
+ *   get:
+ *     summary: Retrieve income-related poverty data for a specific neighborhood
+ *     description: Returns poverty indicators for the selected neighborhood, including recent immigrants and Indigenous populations under SFR-ApI.
+ *     parameters:
+ *       - in: path
+ *         name: neighborhood
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Name of the neighborhood to filter by (e.g., "Ville-Marie", "Outremont")
+ *     responses:
+ *       200:
+ *         description: A JSON object with poverty indicators for the specified neighborhood
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 Quart:
+ *                   type: string
+ *                   description: Name of the neighborhood
+ *                 PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI:
+ *                   type: number
+ *                   description: Population of recent female immigrants under SFR-ApI
+ *                 PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI:
+ *                   type: number
+ *                   description: Population of recent male immigrants under SFR-ApI
+ *                 Personnes autochtones sous le SFR-ApI:
+ *                   type: number
+ *                   description: Indigenous population under SFR-ApI
+ *       404:
+ *         description: Neighborhood not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: The neighbourhood does not exist
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
   try {
@@ -76,9 +151,42 @@ povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
 });
 
 /**
- * @route GET /poverty/household
- * @description Retrieves household poverty data from the mpc-data collection.
- * @returns List of household poverty records.
+ * @swagger
+ * /household:
+ *   get:
+ *     summary: Retrieve household poverty data
+ *     description: Returns a list of household poverty records from the mpc-data collection.
+ *     responses:
+ *       200:
+ *         description: A JSON array of household poverty records
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   Quart:
+ *                     type: string
+ *                     description: Name of the neighborhood
+ *                   'Population totale sous le SFR-ApI':
+ *                     type: number
+ *                     description: Total population under the poverty threshold
+ *                   'Nombre de ménages':
+ *                     type: number
+ *                     description: Number of households in poverty
+ *                   'Taux de pauvreté des ménages (%)':
+ *                     type: number
+ *                     description: Percentage of households under the poverty threshold
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 povertyRouter.get('/household', async (req, res, next) => {
   try {
@@ -91,9 +199,42 @@ povertyRouter.get('/household', async (req, res, next) => {
 });
 
 /**
- * @route GET /poverty/age
- * @description Retrieves age-related poverty data from the mpc-data collection.
- * @returns List of age based poverty records.
+ * @swagger
+ * /age:
+ *   get:
+ *     summary: Retrieve age-related poverty data
+ *     description: Returns a list of age-based poverty records from the mpc-data collection.
+ *     responses:
+ *       200:
+ *         description: A JSON array of age-based poverty records
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   Quart:
+ *                     type: string
+ *                     description: Name of the neighborhood
+ *                   '0-17 ans sous le SFR-ApI':
+ *                     type: number
+ *                     description: Number of children under the poverty threshold
+ *                   '18-64 ans sous le SFR-ApI':
+ *                     type: number
+ *                     description: Number of adults under the poverty threshold
+ *                   '65 ans et plus sous le SFR-ApI':
+ *                     type: number
+ *                     description: Number of seniors under the poverty threshold
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 povertyRouter.get('/age', async (req, res, next) => {
   try {
@@ -106,10 +247,69 @@ povertyRouter.get('/age', async (req, res, next) => {
 });
 
 /**
- * @route GET /poverty/age/:neighborhood
- * @param {string} neighborhood - Name of the neighborhood to filter by.
- * @description Retrieves age-related poverty data from a specific neigbourhood
- * @returns List of age based poverty records for the specific neighborhood
+ * @swagger
+ * /age/{neighborhood}:
+ *   get:
+ *     summary: Retrieve age-related poverty data for a specific neighborhood
+ *     description: Returns a list of age-based poverty records for the specified neighborhood.
+ *     parameters:
+ *       - in: path
+ *         name: neighborhood
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Name of the neighborhood to filter by
+ *     responses:
+ *       200:
+ *         description: A JSON object with age-based poverty data for the neighborhood
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 Quart:
+ *                   type: string
+ *                   description: Name of the neighborhood
+ *                 'MPC population totale':
+ *                   type: number
+ *                   description: Total population
+ *                 'MPC 12 à 18 ans':
+ *                   type: number
+ *                   description: Population aged 12 to 18 under poverty threshold
+ *                 'MPC 18 à 24 ans':
+ *                   type: number
+ *                   description: Population aged 18 to 24 under poverty threshold
+ *                 'MPC 24 à 44 ans':
+ *                   type: number
+ *                   description: Population aged 24 to 44 under poverty threshold
+ *                 'MPC 45 à 64 ans':
+ *                   type: number
+ *                   description: Population aged 45 to 64 under poverty threshold
+ *                 'MPC 65 à 84 ans':
+ *                   type: number
+ *                   description: Population aged 65 to 84 under poverty threshold
+ *                 'MPC 85 ans et plus':
+ *                   type: number
+ *                   description: Population aged 85 and over under poverty threshold
+ *       404:
+ *         description: Neighborhood not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: The neighbourhood does not exist
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 povertyRouter.get('/age/:neighborhood', async (req, res, next) => {
   try{

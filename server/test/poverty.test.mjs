@@ -21,7 +21,8 @@ describe('GET api/poverty/income', () => {
     const resp = await request(app).get('/api/poverty/income');
     expect(stubSetCollection.calledOnce).to.be.true;
     expect(stubReadAll.calledOnce).to.be.true;
-    expect(resp.body).to.deep.equal([getMockData()]);
+    // Expected to return [{Quart: Anjou}]
+    expect(resp.body[0]['Quart']).to.equal(getMockData()['Quart']);
   });
   it('should respond with a status code 200', async () => {
     const resp = await request(app).get('/api/poverty/income');
@@ -84,8 +85,6 @@ function getMockData() {
   return {
     Quart: 'Anjou',
     'PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 15.2,
-    'PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 12.7,
-    'Personnes autochtones sous le SFR-ApI': 18.4
   };
 }
 

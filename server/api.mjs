@@ -1,8 +1,47 @@
 import express from 'express';
 import crimeRouter from './routers/crimeRouter.js';
 import povertyRouter from './routers/povertyRouter.js';
-
+import swaggerUi from 'swagger-ui-express';
+import swaggerJSDoc from 'swagger-jsdoc';
+import path from 'path';
+import { fileURLToPath } from 'url';
 const app = express();
+
+// app.js
+const swaggerDefinition = {
+  openapi: '3.0.0',
+  info: {
+    title: '520 Web Project',
+    version: '1.0.0',
+    description:
+      'This is a REST API application made with Express. It retrieves data from JSONPlaceholder.',
+    license: {
+      name: 'Licensed Under MIT',
+      url: 'https://spdx.org/licenses/MIT.html',
+    },
+    contact: {
+      name: 'JSONPlaceholder',
+      url: 'https://jsonplaceholder.typicode.com',
+    },
+  },
+  servers: [
+    {
+      url: 'http://localhost:3000',
+      description: 'Development server',
+    },
+  ],
+};
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const options = {
+  swaggerDefinition,
+  apis: [path.join(__dirname, 'routers', '*.js')],
+};
+
+const swaggerSpec = swaggerJSDoc(options);
+
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Serve static files from the public directory
 app.use(express.static('../client/dist'));

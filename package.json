@@ -9,15 +9,24 @@
     "dev": "cd server && node --watch bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
     "lint": "cd server && eslint .",
-    "seed": "cd server && node utils/seed.js"
+    "seed": "cd server && node utils/seed.js",
+    "bundlesize": "bundlesize"
   },
   "author": "Abdullah Mian, Tin Tran, Afsana Khayer",
   "license": "ISC",
   "devDependencies": {
+    "bundlesize2": "^0.0.35",
     "chai": "^6.2.0",
     "chai-as-promised": "^8.0.2",
     "csv-parse": "^6.1.0",
     "mocha": "^11.7.4",
     "xlsx": "^0.18.5"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "leaflet": "^1.9.4",
+    "leaflet.heat": "^0.2.0",
+    "react-chartjs-2": "^5.3.1",
+    "react-leaflet": "^5.0.0"
   }
 }

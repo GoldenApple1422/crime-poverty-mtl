@@ -1,0 +1,77 @@
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+.map-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 65vw;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    padding-bottom: 0px;
+}
+
+.map-filter-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.address-search-control {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+.filter-control {
+    flex: 1;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+.loading-message-container {
+    font-size: 1.2rem;
+    font-style: italic;
+    width: 100%;
+    height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-filter-section {
+    display: flex;
+    flex-direction: row;
+    gap: 3rem;
+    width: 85%;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .map-filter-section {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+legend {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 2.5rem;
+}

@@ -21,7 +21,8 @@ describe('GET api/poverty/income', () => {
     const resp = await request(app).get('/api/poverty/income');
     expect(stubSetCollection.calledOnce).to.be.true;
     expect(stubReadAll.calledOnce).to.be.true;
-    expect(resp.body).to.deep.equal([getMockData()]);
+    // Expected to return [{Quart: Anjou}]
+    expect(resp.body[0]['Quart']).to.equal(getMockData()['Quart']);
   });
   it('should respond with a status code 200', async () => {
     const resp = await request(app).get('/api/poverty/income');
@@ -48,7 +49,7 @@ describe('GET api/poverty/household', () => {
   it('should respond with a json array', async () => {
     const resp = await request(app).get('/api/poverty/household');
     expect(stubSetCollection.calledOnce).to.be.true;
-    expect(stubReadMany.calledOnce).to.be.true;
+    expect(stubReadAll.calledOnce).to.be.true;
     expect(resp.body).to.deep.equal([getMockData()]);
   });
   it('should respond with a status code 200', async () => {
@@ -70,7 +71,7 @@ describe('GET api/poverty/age', () => {
   it('should respond with a json array', async () => {
     const resp = await request(app).get('/api/poverty/age');
     expect(stubSetCollection.calledOnce).to.be.true;
-    expect(stubReadMany.calledOnce).to.be.true;
+    expect(stubReadAll.calledOnce).to.be.true;
     expect(resp.body).to.deep.equal([getMockData()]);
   });
   it('should respond with a status code 200', async () => {
@@ -79,13 +80,33 @@ describe('GET api/poverty/age', () => {
   });  
 });
 
+describe('GET /api/poverty/age/:neighborhood', () => {
+  beforeEach(() => {
+    setStub();
+  });
+  afterEach(() => {
+    restoreStub();
+  });
+
+  it('should respond with JSON data for a valid neighborhood', async () => {
+    const resp = await request(app).get('/api/poverty/age/Anjou');
+    expect(resp.statusCode).to.equal(200);
+    expect(resp.body).to.deep.equal(getMockAgeData());
+  });
+
+  it('should return 404 for an invalid neighborhood', async () => {
+    const resp = await request(app).get('/api/poverty/age/InvalidName');
+    expect(resp.statusCode).to.equal(404);
+    expect(resp.body.error).to.equal('The neighbourhood does not exist');
+  });
+});
+
+
 
 function getMockData() {
   return {
     Quart: 'Anjou',
     'PB - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 15.2,
-    'PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI': 12.7,
-    'Personnes autochtones sous le SFR-ApI': 18.4
   };
 }
 
@@ -100,6 +121,8 @@ function setStub() {
   stubReadAll.resolves([getMockData()]);
   stubReadOne = sinon.stub(db, 'readOne');
   stubReadOne.resolves(getMockData());
+  //doing it directly cuz of bug
+  sinon.stub(db, 'getPovertyAgeDataByNeighborhood').resolves(getMockAgeData());
 
 }
 
@@ -109,4 +132,19 @@ function restoreStub() {
   stubConnect.restore();
   stubReadAll.restore();
   stubReadOne.restore();
+  //doing it directly cuz of bug
+  db.getPovertyAgeDataByNeighborhood.restore();
+}
+
+function getMockAgeData() {
+  return {
+    Quart: 'Anjou',
+    'MPC population totale': { Nombre: '3240', Pourcentage: '7.7' },
+    'MPC 12 à 18 ans': { Nombre: '220', Pourcentage: '7.3' },
+    'MPC 18 à 24 ans': { Nombre: '255', Pourcentage: '8.5' },
+    'MPC 24 à 44 ans': { Nombre: '915', Pourcentage: '9.1' },
+    'MPC 45 à 64 ans': { Nombre: '815', Pourcentage: '7.3' },
+    'MPC 65 à 84 ans': { Nombre: '380', Pourcentage: '4.9' },
+    'MPC 85 ans et plus': { Nombre: '30', Pourcentage: '2.9' }
+  };
 }

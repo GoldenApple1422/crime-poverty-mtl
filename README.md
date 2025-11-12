@@ -8,7 +8,7 @@ Abdullah Mian
 Afsana Khayer
 
 ## Description
-This website explores the correlation or lack thereof between crime and poverty in Montreal using charts and maps. Poverty rates can be filtered by age range, income and household. Users can enter their area to see the crime rate and poverty rate where they live.
+This website explores the correlation or lack thereof between crime and poverty in Montreal using charts and maps. Poverty rates can be filtered by age range, income and household. Users can enter their area to see the crime rate where they live.
 
 ## Screenshots
 #### Header component

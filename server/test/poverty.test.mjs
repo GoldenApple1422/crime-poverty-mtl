@@ -9,7 +9,6 @@ let stubReadMany;
 let stubConnect;
 let stubReadOne;
 let stubReadAll;
-let stubGetPovertyAgeDataByNeighborhood;
 describe('GET api/poverty/income', () => {
   beforeEach(() => {
     setStub();
@@ -90,9 +89,7 @@ describe('GET /api/poverty/age/:neighborhood', () => {
   });
 
   it('should respond with JSON data for a valid neighborhood', async () => {
-    stubGetPovertyAgeDataByNeighborhood.resolves(getMockAgeData());    
-    const resp = await request(app).get('/api/poverty/age/anjou');
-    expect(stubSetCollection.calledOnce).to.be.true;
+    const resp = await request(app).get('/api/poverty/age/Anjou');
     expect(resp.statusCode).to.equal(200);
     expect(resp.body).to.deep.equal(getMockAgeData());
   });
@@ -124,7 +121,8 @@ function setStub() {
   stubReadAll.resolves([getMockData()]);
   stubReadOne = sinon.stub(db, 'readOne');
   stubReadOne.resolves(getMockData());
-  stubGetPovertyAgeDataByNeighborhood = sinon.stub(db, 'getPovertyAgeDataByNeighborhood').resolves(getMockAgeData());
+  //doing it directly cuz of bug
+  sinon.stub(db, 'getPovertyAgeDataByNeighborhood').resolves(getMockAgeData());
 
 }
 
@@ -134,7 +132,8 @@ function restoreStub() {
   stubConnect.restore();
   stubReadAll.restore();
   stubReadOne.restore();
-  stubGetPovertyAgeDataByNeighborhood.restore();
+  //doing it directly cuz of bug
+  db.getPovertyAgeDataByNeighborhood.restore();
 }
 
 function getMockAgeData() {

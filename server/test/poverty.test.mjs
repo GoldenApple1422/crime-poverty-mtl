@@ -80,6 +80,28 @@ describe('GET api/poverty/age', () => {
   });  
 });
 
+describe('GET /api/poverty/age/:neighborhood', () => {
+  beforeEach(() => {
+    setStub();
+  });
+  afterEach(() => {
+    restoreStub();
+  });
+
+  it('should respond with JSON data for a valid neighborhood', async () => {
+    const resp = await request(app).get('/api/poverty/age/Anjou');
+    expect(resp.statusCode).to.equal(200);
+    expect(resp.body).to.deep.equal(getMockAgeData());
+  });
+
+  it('should return 404 for an invalid neighborhood', async () => {
+    const resp = await request(app).get('/api/poverty/age/InvalidName');
+    expect(resp.statusCode).to.equal(404);
+    expect(resp.body.error).to.equal('The neighbourhood does not exist');
+  });
+});
+
+
 
 function getMockData() {
   return {
@@ -99,6 +121,8 @@ function setStub() {
   stubReadAll.resolves([getMockData()]);
   stubReadOne = sinon.stub(db, 'readOne');
   stubReadOne.resolves(getMockData());
+  //doing it directly cuz of bug
+  sinon.stub(db, 'getPovertyAgeDataByNeighborhood').resolves(getMockAgeData());
 
 }
 
@@ -108,4 +132,19 @@ function restoreStub() {
   stubConnect.restore();
   stubReadAll.restore();
   stubReadOne.restore();
+  //doing it directly cuz of bug
+  db.getPovertyAgeDataByNeighborhood.restore();
+}
+
+function getMockAgeData() {
+  return {
+    Quart: 'Anjou',
+    'MPC population totale': { Nombre: '3240', Pourcentage: '7.7' },
+    'MPC 12 à 18 ans': { Nombre: '220', Pourcentage: '7.3' },
+    'MPC 18 à 24 ans': { Nombre: '255', Pourcentage: '8.5' },
+    'MPC 24 à 44 ans': { Nombre: '915', Pourcentage: '9.1' },
+    'MPC 45 à 64 ans': { Nombre: '815', Pourcentage: '7.3' },
+    'MPC 65 à 84 ans': { Nombre: '380', Pourcentage: '4.9' },
+    'MPC 85 ans et plus': { Nombre: '30', Pourcentage: '2.9' }
+  };
 }

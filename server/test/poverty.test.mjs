@@ -91,7 +91,7 @@ describe('GET /api/poverty/age/:neighborhood', () => {
 
   it('should respond with JSON data for a valid neighborhood', async () => {
     stubGetPovertyAgeDataByNeighborhood.resolves(getMockAgeData());    
-    const resp = await request(app).get('/api/poverty/age/Anjou');
+    const resp = await request(app).get('/api/poverty/age/anjou');
     expect(stubSetCollection.calledOnce).to.be.true;
     expect(resp.statusCode).to.equal(200);
     expect(resp.body).to.deep.equal(getMockAgeData());

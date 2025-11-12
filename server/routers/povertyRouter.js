@@ -321,15 +321,14 @@ povertyRouter.get('/age/:neighborhood', async (req, res, next) => {
       'L\'Île-Bizard-Sainte-Geneviève', 'Mercier-Hochelaga-Maisonneuve', 'Montréal-Nord',
       'Ahuntsic-Cartierville', 'Agglomération de Montréal', 'Ville de Montréal'];
     let neighborhood = req.params.neighborhood;
-    const isNeighborhoodInList = neighborhoods.find((n) => {
-      const isInList = n.toLowerCase() === neighborhood.toLowerCase();
-      // normalize neighborhood name, or else db query will fail
-      if(isInList) {
-        neighborhood = n;
-        return true;
-      }
-    });
-    if (isNeighborhoodInList) {
+
+    const matchedNeighborhood = neighborhoods.find(n => n.toLowerCase() === neighborhood.toLowerCase());
+
+    if (!matchedNeighborhood) {
+      res.status(404).json({error: 'The neighbourhood does not exist'});
+
+    } else{
+      neighborhood = matchedNeighborhood;
       const item = await db.getPovertyAgeDataByNeighborhood(neighborhood);
       const result = {
         Quart: item.Quart,
@@ -342,8 +341,6 @@ povertyRouter.get('/age/:neighborhood', async (req, res, next) => {
         'MPC 85 ans et plus': item['MPC 85 ans et plus']
       };
       res.json(result);
-    } else{
-      res.status(404).json({error: 'The neighbourhood does not exist'});
     }
   }catch (err) {
     console.error('Error in /poverty/age/:neighborhood', err);

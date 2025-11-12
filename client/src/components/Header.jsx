@@ -6,7 +6,7 @@ export default function Header() {
           height={200}
           width={200}
           className="fit-picture"
-          src="../../../../public/logo.png"
+          src="/logo.png"
           alt="Justice scale with a boxing glove on one side and money on the other"
         />  
         <div>

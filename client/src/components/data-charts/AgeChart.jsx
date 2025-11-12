@@ -74,37 +74,37 @@ export default function AgeChart(){
       {
         label: 'By Total Population (%)',
         data: totalPopulation,
-        backgroundColor: 'rgba(123, 146, 161, 0.6)',
+        backgroundColor: 'rgba(38, 251, 180, 0.6)',
       },
       {
         label: 'By Teenagers (%)',
         data: tennagers,
-        backgroundColor: 'rgba(60, 102, 104, 0.6)',
+        backgroundColor: 'rgba(85, 218, 85, 0.6)',
       },
       {
         label: 'By Young Adults (%)',
         data: youngAdults,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(57, 155, 85, 0.6)',
       },
       {
         label: 'By Adults (%)',
         data: adults,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(133, 196, 154, 0.6)',
       },
       {
         label: 'By Middle Aged Adults (%)',
         data: middleAgedAdults,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(88, 255, 135, 0.6)',
       },
       {
         label: 'By Seniors from 65 to 84 Years old (%)',
         data: senior65to84,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(19, 70, 50, 0.6)',
       },
       {
         label: 'By Seniors 85+ years old (%)',
         data: senior85Plus,
-        backgroundColor: 'rgba(84, 221, 166, 0.6)',
+        backgroundColor: 'rgba(32, 160, 109, 0.6)',
       }
     ]
   };
@@ -143,7 +143,7 @@ export default function AgeChart(){
         <option value="Le Plateau-Mont-Royal">Le Plateau-Mont-Royal</option>
         <option value="Le Sud-Ouest">Le Sud-Ouest</option>
         {/* eslint-disable-next-line react/no-unescaped-entities */}
-        <option value="L'Île-Bizard–Sainte-Geneviève">L'Île-Bizard–Sainte-Geneviève</option>
+        <option value="L'Île-Bizard–Sainte-Geneviève">L'Île-Bizard-Sainte-Geneviève</option>
         <option value="Mercier-Hochelaga-Maisonneuve">Mercier-Hochelaga-Maisonneuve</option>
         <option value="Montréal-Nord">Montréal-Nord</option>
         <option value="Ahuntsic-Cartierville">Ahuntsic-Cartierville</option>

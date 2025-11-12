@@ -318,9 +318,9 @@ povertyRouter.get('/age/:neighborhood', async (req, res, next) => {
       'Saint-Laurent', 'Saint-Léonard', 'Verdun', 'Ville-Marie',
       'Villeray-Saint-Michel-Parc-Extension', 'Côte-des-Neiges-Notre-Dame-de-Grâce',
       'Lachine', 'LaSalle', 'Le Plateau-Mont-Royal', 'Le Sud-Ouest',
-      'L\'Île-Bizard-Sainte-Geneviève', 'Mercier-Hochelaga-Maisonneuve', 'Montréal-Nord',
+      'L\'Île-Bizard–Sainte-Geneviève', 'Mercier-Hochelaga-Maisonneuve', 'Montréal-Nord',
       'Ahuntsic-Cartierville', 'Agglomération de Montréal', 'Ville de Montréal'];
-    let neighborhood = req.params.neighborhood;
+    let neighborhood = decodeURIComponent(req.params.neighborhood);
     const isNeighborhoodInList = neighborhoods.find((n) => {
       const isInList = n.toLowerCase() === neighborhood.toLowerCase();
       // normalize neighborhood name, or else db query will fail

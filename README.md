@@ -10,6 +10,8 @@ Afsana Khayer
 ## Description
 This website will explore the correlation or lack thereof between crime and poverty in montreal using charts and maps. The poverty rate is filtered by age range, revenu, household and gender. The user will be able to enter their area in order to see the crime rate and poverty rate where they live.
 
+## Screenshots
+
 ## Structure
 
 ```

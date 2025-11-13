@@ -116,7 +116,7 @@ planning
     - Automatically updates with each merge to the staging branch.
 - AWS
     - Run `npm run build` in root locally
-    - Zip entire project directory and send to instance ip
+    - Zip needed files (client/dist/build, server directory) and send to instance ip
 
         ```scp -r -i 2025-520-yourname.pem <file_to_copy> bitnami@<aws instance ip>:~```
 

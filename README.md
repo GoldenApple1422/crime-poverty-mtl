@@ -8,56 +8,117 @@ Abdullah Mian
 Afsana Khayer
 
 ## Description
-This website will explore the correlation or lack thereof between crime and poverty in montreal using charts and maps. The poverty rate is filtered by age range, revenu, household and gender. The user will be able to enter their area in order to see the crime rate and poverty rate where they live.
+This website explores the correlation or lack thereof between crime and poverty in Montreal using charts and maps. Poverty rates can be filtered by age range, income and household. Users can enter their area to see the crime rate where they live.
+
+## Screenshots
+#### Header component
+![image](/uploads/6c7075b9158d0405c66f39e4462f6458/image.png){width=900 height=223}
+
+#### Poverty By Household chart
+![image](/uploads/dae6e113b72726acc4421eba45c8f471/image.png){width=888 height=600}
+
+#### Poverty By Age chart
+![image](/uploads/714d5233ac9654378653986e247b5b0b/image.png){width=876 height=600}
+
+#### Poverty By Age filtered by a neigbourhood
+![image](/uploads/f7e86d6c23a72a5cf3f9e799315e6580/image.png){width=852 height=600}
+
+#### Poverty By Income chart
+![image](/uploads/24dd56cafcf5b52bba0034504680e8ff/image.png){width=900 height=568}
+
+#### Crime graph
+![image](/uploads/7dfbfa8a82a406eccb1c5a2da47d6de5/image.png){width=900 height=558}
+
+#### Crime graph filtered by crime type
+![image](/uploads/9196892b750cfad74bd6d85063ffab52/image.png){width=900 height=551}
+
+#### Map
+![image](/uploads/b1b31d7248d1f4ffde5484c495af94de/image.png){width=878 height=600}
+
+#### Footer
+![image](/uploads/dd4f76dafa9b965db5b1d25367c36104/image.png){width=900 height=39}
+
+## Screenshots
 
 ## Screenshots
 
 ## Structure
-
+(Used ai for the structure)
 ```
 client
-|- public
-|- src
-|   |- App.jsx
-|   |- Other Components (Crime Preview.jsx)
-|   |- App.css
-|   |- index.css
-|   |- main.jsx
-|- index.html
+|─ dist
+|  |─ assets
+|  |─ index.html
+|  └─ vite.svg
+|─ node_modules
+|─ public
+|  |─ logo.png
+|  └─ vite.svg
+|─ src
+|  |─ data-charts
+|  |  |─ AgeChart.jsx
+|  |  |─ AgeChartDescription.jsx
+|  |  |─ ChartSection.jsx
+|  |  |─ CrimeGraph.jsx
+|  |  |─ CrimeGraphD.jsx
+|  |  |─ HouseholdChart.jsx
+|  |  |─ IncomeChart.jsx
+|  |  └─ IncomeChartD.jsx
+|  |─ components
+|  |  |─ Footer.jsx
+|  |  |─ Header.jsx
+|  |  └─ Map.jsx
+|  |─ App.jsx
+|  |─ App.css
+|  |─ index.css
+|  └─ main.jsx
+|─ .eslintrc.js
+|─ package-lock.json
+|─ package.json
+|─ index.html
+|─ README.md
+└─ vite.config.js
+
 server
-|- bin
-|   |- www <- Contains script to start the server
-|- data
-|   |- actes-criminels.csv
-|   |- Poverty .xlsx files
-|- db
-|   |- db.js <- Database class
-|- routes
-|   |- crimeRouter.js
-|   |- povertyRouter.js
-|- test
-|   |- crime.test.mjs
-|   |- loading.test.mjs
-|   |- poverty.test.mjs
-|- utils
-|   |- filereader.mjs
-|   |- seed.mjs
-|- api.mjs <- Connects all the routes
+|─ bin
+|  └─ www
+|─ db
+|  └─ db.js
+|─ node_modules
+|─ public
+|  └─ index.html
+|─ routes
+|  |─ crimeRouter.js
+|  └─ povertyRouter.js
+|─ test
+|  |─ crime.test.mjs
+|  |─ loading.test.mjs
+|  └─ poverty.test.mjs
+|─ utils
+|  |─ filereader.mjs
+|  └─ seed.mjs
+|─ api.mjs
+|─ package-lock.json
+|─ package.json
+└─ .env
+
 planning
-|- Proposal and Wire Frames
+└─ Proposal and Wire Frames
+
+
 ```
 
 ## Setup
 
 ```
-Run install in the root of the project
-Run npm run build
+npm run install
+npm run build
 ```
 
 ###  To run the app
 
 ```
-Run npm run dev or npm run start in the root of the project
+npm run dev 
 ```
 
 ### Just the client
@@ -83,6 +144,13 @@ node bin/www
 * **Mocha**: JS testing framework to run and organize our tests
 * **Sinon**: Used for creating spies, mocks and stubs for testing purposes
 * **Supertest**: Used to mock our express app
-* **React-leaflet**: Used for the map showcasing the crime data around Montreal
+* **React-leaflet**: Displays interactive maps of Montreal with crime data.
+* **Leaflet.heat**: Renders heatmaps on top of Leaflet maps.
+* **Nominatim**: Converts addresses into coordinates for mapping.
+* **Chart.js**: Generates interactive charts.
+* **Supertest**: Used to mock our express app
+* **react-chartjs-2**:React wrapper for Chart.js to use in components.
+React-leaflet**: Used for the map showcasing the crime data around Montreal
 * **Leaflet.heat**: Used alongside React-leaflet to display a heatmap
 * **Nominatim**: Used to get coordinates given an address
+

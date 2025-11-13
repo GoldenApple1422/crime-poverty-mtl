@@ -47,8 +47,8 @@ export default function HouseholdChart(){
         data.forEach(crime => {
           const date = new Date(crime.DATE);
           if (!isNaN(date)) {
-            const month = date.getMonth();
-            const year = date.getFullYear();
+            const month = date.getUTCMonth();
+            const year = date.getUTCFullYear();
             const key = `${year}-${month + 1}`;
 
             if (!crimeCountByMonth[key]) {
@@ -57,6 +57,7 @@ export default function HouseholdChart(){
             crimeCountByMonth[key] += 1;
           }
         });
+        console.log(data);
 
         /* eslint-disable-next-line max-len */
         // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries
@@ -64,6 +65,8 @@ export default function HouseholdChart(){
           month,
           count
         }));
+        console.log(crimePerMonthArray);
+
         setCrimePerMonth(crimePerMonthArray);
         setLoading(false);
       }).

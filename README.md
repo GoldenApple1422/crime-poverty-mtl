@@ -103,8 +103,27 @@ server
 planning
 └─ Proposal and Wire Frames
 
-
 ```
+
+## Deployed URLS
+
+- [AWS Deployment](http://3.99.160.21)
+- [Render Deployment](https://poverty-and-crime-in-montreal.onrender.com)
+
+### To redeploy
+
+- Render
+    - Automatically updates with each merge to the staging branch.
+- AWS
+    - Run `npm run build` in root locally
+    - Zip needed files (client/dist/build, server directory) and send to instance ip
+
+        ```scp -r -i 2025-520-yourname.pem <file_to_copy> bitnami@<aws instance ip>:~```
+
+    - SSH into the AWS instance
+    - Unzip project
+    - Add `DB=prod` into .env
+    - cd into the server directory and run `NODE_ENV=production PORT=3001 pm2 start bin/www`
 
 ## Setup
 

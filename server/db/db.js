@@ -181,7 +181,7 @@ class DB {
         ]
       }
     });
-    return crimes;
+    return crimes.sort((a, b)=> a.DATE - b.DATE);
   }
   
 
@@ -200,7 +200,7 @@ class DB {
       },
       CATEGORIE: crimeType
     });
-    return crimes;
+    return crimes.sort((a, b)=> a.DATE - b.DATE);
   }
 
   /**

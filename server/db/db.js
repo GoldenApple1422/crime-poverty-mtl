@@ -183,6 +183,7 @@ class DB {
     });
     return crimes;
   }
+  
 
   /**
    * Retrieves the 2021 Montreal crime records in the db filtered by crime type

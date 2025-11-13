@@ -181,8 +181,9 @@ class DB {
         ]
       }
     });
-    return crimes;
+    return crimes.sort((a, b)=> a.DATE - b.DATE);
   }
+  
 
   /**
    * Retrieves the 2021 Montreal crime records in the db filtered by crime type
@@ -199,7 +200,7 @@ class DB {
       },
       CATEGORIE: crimeType
     });
-    return crimes;
+    return crimes.sort((a, b)=> a.DATE - b.DATE);
   }
 
   /**

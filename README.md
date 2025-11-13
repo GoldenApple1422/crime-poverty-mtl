@@ -38,6 +38,8 @@ This website explores the correlation or lack thereof between crime and poverty 
 #### Footer
 ![image](/uploads/dd4f76dafa9b965db5b1d25367c36104/image.png){width=900 height=39}
 
+## Screenshots
+
 ## Structure
 (Used ai for the structure)
 ```
@@ -149,4 +151,5 @@ node bin/www
 React-leaflet**: Used for the map showcasing the crime data around Montreal
 * **Leaflet.heat**: Used alongside React-leaflet to display a heatmap
 * **Nominatim**: Used to get coordinates given an address
+
 

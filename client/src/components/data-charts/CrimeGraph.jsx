@@ -47,8 +47,8 @@ export default function HouseholdChart(){
         data.forEach(crime => {
           const date = new Date(crime.DATE);
           if (!isNaN(date)) {
-            const month = date.getMonth();
-            const year = date.getFullYear();
+            const month = date.getUTCMonth();
+            const year = date.getUTCFullYear();
             const key = `${year}-${month + 1}`;
 
             if (!crimeCountByMonth[key]) {

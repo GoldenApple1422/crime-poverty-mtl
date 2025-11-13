@@ -64,7 +64,6 @@ export default function HouseholdChart(){
           month,
           count
         }));
-
         setCrimePerMonth(crimePerMonthArray);
         setLoading(false);
       }).

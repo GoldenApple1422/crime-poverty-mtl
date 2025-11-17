@@ -83,7 +83,7 @@ build-app-archive:
   before_script:
     - npm ci --omit dev
   script:
-    - tar -zcvf $RELEASE_FILE --exclude="server/{data,test,utils,eslint.config.mjs}" client/dist server/*
+    - tar -zcvf $RELEASE_FILE --exclude="server/{data,test,utils,eslint.config.mjs}" client/dist server
   artifacts:
     expire_in: 1 days
     when: on_success

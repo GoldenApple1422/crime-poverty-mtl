@@ -78,10 +78,12 @@ build-app-archive:
   dependencies:
     - build-frontend
     - test-server
-  rules:
-    - if: $CI_COMMIT_TAG
+  # rules:
+  #   - if: $CI_COMMIT_TAG
   before_script:
+    - cd server
     - npm ci --omit dev
+    - cd ../
   script:
     - tar -zcvf $RELEASE_FILE --exclude=server/data --exclude=server/test --exclude=server/utils --exclude=server/eslint.config.mjs --exclude=server/.npm client/dist server
   artifacts:

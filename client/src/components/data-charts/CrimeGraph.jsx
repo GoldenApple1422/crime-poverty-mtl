@@ -41,20 +41,33 @@ export default function HouseholdChart(){
 
     fetchApi(endpoint).
       then(data => {
-        const crimeCountByMonth = {};
-
+        const crimeCountByMonth = {
+          '2021-01': 0,
+          '2021-02': 0,
+          '2021-03': 0,
+          '2021-04': 0,
+          '2021-05': 0,
+          '2021-06': 0,
+          '2021-07': 0,
+          '2021-08': 0,
+          '2021-09': 0,
+          '2021-10': 0,
+          '2021-11': 0,
+          '2021-12': 0,
+        };
 
         data.forEach(crime => {
           const date = new Date(crime.DATE);
           if (!isNaN(date)) {
-            const month = date.getUTCMonth();
+            //so that it always starts with 0
+            //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart
+            const month = String(date.getUTCMonth() + 1).padStart(2, '0');
             const year = date.getUTCFullYear();
-            const key = `${year}-${month + 1}`;
+            const key = `${year}-${month}`;
 
-            if (!crimeCountByMonth[key]) {
-              crimeCountByMonth[key] = 0;
+            if (crimeCountByMonth[key] !== undefined) {
+              crimeCountByMonth[key] += 1;
             }
-            crimeCountByMonth[key] += 1;
           }
         });
 

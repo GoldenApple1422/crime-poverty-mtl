@@ -3,3 +3,10 @@
     flex-direction: column;
     align-items: center;
 }
+
+.current-chart{
+    display: flex;
+    flex-direction: column;
+    height: 60em;
+}
+

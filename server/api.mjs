@@ -197,11 +197,18 @@ const boroughNames = [
  */
 app.get('/boundaries', async (req, res) => {
   try {
-    const filteredBoroughs = await getBoundaries();
+    // Set to app.getBoundaries so it can be mocked for testing
+    const filteredBoroughs = await app.getBoundaries();
+    if(filteredBoroughs.length === 0) {
+      throw new Error('No boroughs found');
+    }
+    if(filteredBoroughs.length !== boroughNames.length) {
+      throw new Error('Not all boroughs found');
+    }
     res.json(filteredBoroughs);
   } catch (error) {
     console.error('Error fetching boundaries:', error);
-    res.status(500).json({ error: 'Failed to fetch boundaries' });
+    res.status(500).json({ error: error.message });
   }
 });
 
@@ -217,14 +224,11 @@ async function getBoundaries() {
   const data = await response.json();
   const boroughs = data['objects'];
   const filteredBoroughs = boroughs.filter((b) => boroughNames.includes(b.name));
-  if(filteredBoroughs.length === 0) {
-    throw new Error('No boroughs found');
-  }
-  if(filteredBoroughs.length !== boroughNames.length) {
-    throw new Error('Not all boroughs found');
-  }
   return filteredBoroughs;
 }
+
+// Set for testing purposes
+app.getBoundaries = getBoundaries;
 
 // 404 handler for unmatched routes
 app.use((req, res) => {

@@ -152,6 +152,11 @@ cd server
 node bin/www
 ```
 
+## Data
+
+1. [Montreal Crimes Data Set](https://donnees.montreal.ca/dataset/actes-criminels) - Data set of Montreal crimes from the years 2015-2025 with locations and date. Will filter to use the year 2021.
+2. [Poverty Index per Area in Montreal](https://donnees.montreal.ca/dataset/portrait-thematique-sur-la-pauvrete-2021) - Data set of poverty index split into multiple files for the year of 2021. Will use to filter by age, revenue after tax, and household.
+
 ## Attributions
 * **CSV-parse**: Converting CSV text into usable js arrays. Used for our data files
 * **Express**: Node.js framework used to serve web routes

@@ -11,6 +11,7 @@
 @media (orientation: portrait) {
   .ui-container {
     flex-direction: column;
+    height: 60vh;
   }
   .leaflet-container {
     width: 100%;

@@ -1,11 +1,11 @@
 {
   "files": [
     {
-      "path": "./client/dist/assets/*.js",
+      "path": "./dist/assets/*.js",
       "maxSize": "180 kB"
     },
     {
-      "path": "./client/dist/assets/*.css",
+      "path": "./dist/assets/*.css",
       "maxSize": "18 kB"
     }
   ]

@@ -30,8 +30,8 @@ export default function ChartsSection(){
           </button>
         )}
       </div>
-      <div>{povCharts[currentPovChartIdx].chart}</div>
-      <CrimeGraph/>
+      <div className="current-chart">{povCharts[currentPovChartIdx].chart}</div>
+      <div className="current-chart"><CrimeGraph/></div>
     </div>
   );
 }

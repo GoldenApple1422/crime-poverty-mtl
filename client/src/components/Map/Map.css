@@ -18,6 +18,14 @@
   }
 }
 
+@media (max-width: 425px) {
+  .ui-container {
+    flex-direction: column;
+    height: 60vh;
+    width: 100%;
+  }
+}
+
 .ui-controls {
   flex: 1;
 }

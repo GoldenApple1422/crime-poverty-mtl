@@ -64,6 +64,10 @@ fieldset {
     .map-filter-section {
         flex-direction: column;
         gap: 1.5rem;
+        width: 100%;
+    }
+    fieldset {
+        width: 90%;
     }
 }
 

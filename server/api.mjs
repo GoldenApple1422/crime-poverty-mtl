@@ -5,7 +5,10 @@ import swaggerUi from 'swagger-ui-express';
 import swaggerJSDoc from 'swagger-jsdoc';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import compression from 'compression';
 const app = express();
+
+// app.use(compression());
 
 // app.js
 const swaggerDefinition = {

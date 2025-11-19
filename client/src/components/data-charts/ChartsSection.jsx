@@ -21,7 +21,7 @@ export default function ChartsSection(){
     }
   ];
   return (
-    <div id = "chart-section">
+    <div id = "chart-section" className="oswald-font">
             
       <div style={{ display: 'flex'}}>
         {povCharts.map((chart, index)=>

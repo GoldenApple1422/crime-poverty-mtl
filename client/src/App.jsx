@@ -7,13 +7,13 @@ import Analysis from './components/Analysis';
 function App() {
 
   return (
-    <>
+    <main className="main">
       <Header/>
       <ChartsSection/>
       <MapSection/>
       <Analysis/>
       <Footer/>
-    </>
+    </main>
   );
 }
 

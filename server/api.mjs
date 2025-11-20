@@ -8,7 +8,7 @@ import { fileURLToPath } from 'url';
 import compression from 'compression';
 const app = express();
 
-// app.use(compression());
+app.use(compression());
 
 // app.js
 const swaggerDefinition = {
@@ -46,7 +46,19 @@ const swaggerSpec = swaggerJSDoc(options);
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Serve static files from the public directory
-app.use(express.static('../client/dist'));
+// https://web.dev/articles/codelab-http-cache
+app.use(express.static('../client/dist', {
+  etag: true,
+  lastModified: true,
+  setHeaders: (res, path) => {
+    // No real need for regex since we only have a single HTML file
+    if (path.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    } else if (path.includes('/assets/') || path.includes('.png')) {
+      res.setHeader('Cache-Control', 'max-age=31536000');
+    }
+  },
+}));
 
 // Mount all API routes under /api
 app.use('/api/crimes', crimeRouter);

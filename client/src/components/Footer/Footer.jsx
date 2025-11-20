@@ -6,7 +6,7 @@ import './Footer.css';
 export default function Footer() {
   return (
     <footer>
-      <p className="footer-title">Poverty & Crime in Montreal</p>
+      <p className="footer-title oswald-font" >Poverty & Crime in Montreal</p>
 
       <nav className="footer-links">
         <a href="https://donnees.montreal.ca/dataset/actes-criminels">
@@ -20,7 +20,7 @@ export default function Footer() {
         </a>
       </nav>
       
-      <p className="footer-credit">Dawson College CS&T 520 | Khayer Mian Tran</p>
+      <p className="footer-credit">Dawson College CS&T 520 | Afsana Khayer | Abdullah Mian | Tin Tran</p>
     </footer>
   );
 }

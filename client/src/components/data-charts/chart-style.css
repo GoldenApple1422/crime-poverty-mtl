@@ -8,5 +8,30 @@
     display: flex;
     flex-direction: column;
     height: 60em;
+    align-items: center;
+    justify-content: center;
 }
 
+.chartContainer {
+  width: 100%;
+  height: 550px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+/* Mobile */
+@media (max-width: 600px) {
+  .chartContainer {
+    width: 430px;
+    max-width: 600px;
+    padding: 0;
+  }
+
+
+  canvas {
+    max-height: 700px;
+  }
+}

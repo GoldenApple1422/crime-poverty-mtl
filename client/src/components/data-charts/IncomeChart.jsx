@@ -60,9 +60,11 @@ export default function IncomeChart(){
 
   return (
         
-    <div style={{ width: '100%', height: '800px' }}>
+    <div>
       <IncomeChartDescription/>
-      <Bar data={data} options={options} />
+      <section className="chartContainer">
+        <Bar data={data} options={options} />
+      </section>
     </div>
   );
 }

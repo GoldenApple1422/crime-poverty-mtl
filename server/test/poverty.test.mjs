@@ -12,6 +12,8 @@ let stubReadAll;
 describe('GET api/poverty/income', () => {
   beforeEach(() => {
     setStub();
+    app.cache.clear();
+    app.povertyRouter.cache.clear();
   });
   afterEach(() => {
     restoreStub();

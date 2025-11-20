@@ -7,6 +7,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-color: #242424;
+  color: white;
 }
 
 .logo {
@@ -44,3 +46,16 @@
 .read-the-docs {
   color: #888;
 }
+
+.oswald-font {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+}
+
+body{
+  background-color: #242424;
+  color: white;
+}
+

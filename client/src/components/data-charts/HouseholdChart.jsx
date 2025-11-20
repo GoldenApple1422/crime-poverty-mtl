@@ -78,7 +78,9 @@ export default function HouseholdChart(){
         
     <div>
       <HouseholdChartDescription/>
-      <Bar data = {data} options = {options} />
+      <section className="chartContainer">
+        <Bar data = {data} options = {options} />
+      </section>
     </div>
   );
 }
@@ -86,6 +88,7 @@ export default function HouseholdChart(){
 function getOptions(){
   return {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         position: 'top',

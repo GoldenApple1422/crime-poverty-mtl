@@ -20,6 +20,9 @@ describe('GET api/crimes', () => {
   });
   beforeEach(() => {
     setStub(mockData);
+    app.cache.clear();
+    app.povertyCache.clear();
+    app.crimeCache.clear();
   });
   afterEach(() => {
     restoreStub();

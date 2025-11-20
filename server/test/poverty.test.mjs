@@ -14,6 +14,7 @@ describe('GET api/poverty/income', () => {
     setStub();
     app.cache.clear();
     app.povertyCache.clear();
+    app.crimeCache.clear();
   });
   afterEach(() => {
     restoreStub();

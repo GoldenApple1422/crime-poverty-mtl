@@ -12,6 +12,7 @@ describe('GET /boundaries', () => {
   beforeEach(() => {
     app.cache.clear();
     app.povertyCache.clear();
+    app.crimeCache.clear();
   });
 
   afterEach(() => {

@@ -28,7 +28,6 @@ export default function FadeOnScroll({ children }) {
     <div
       ref={ref}
       className={visible ? 'fade-in' : 'fade-out'}
-      style={{ transition: 'opacity 0.5s ease-in-out' }}
     >
       {children}
     </div>

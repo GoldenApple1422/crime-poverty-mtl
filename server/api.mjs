@@ -14,6 +14,7 @@ const cache = new Map();
 // Set app.cache so it can be mocked for testing
 app.cache = cache;
 app.povertyCache = povertyRouter.cache;
+app.crimeCache = crimeRouter.cache;
 // app.js
 const swaggerDefinition = {
   openapi: '3.0.0',

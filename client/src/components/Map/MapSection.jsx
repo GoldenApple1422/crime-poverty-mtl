@@ -1,8 +1,10 @@
-import { useState } from 'react';
-import Map from './Map';
+import { useState, Suspense, lazy, useEffect } from 'react';
 import './MapSection.css';
 import MapCrimeFilter from './MapCrimeFilter';
 import AddressSearchSection from './AddressSearchSection';
+
+// Lazy load the Map component
+const Map = lazy(() => import('./Map'));
 
 /**
  * MapSection component that encapsulates the map and its filtering controls.
@@ -18,6 +20,21 @@ export default function MapSection() {
   // Default zoom level
   const defaultZoom = 12;
   const [zoom, setZoom] = useState(defaultZoom);
+
+  // Fetch boroughs here to avoid fetching them on every re-render
+  const [boroughs, setBoroughs] = useState([]);
+  useEffect(() => {
+    /**
+     * Fetches the boroughs from the server
+     * by calling the /boundaries endpoint
+     */
+    async function fetchBoroughs() {
+      const response = await fetch('/boundaries');
+      const data = await response.json();
+      setBoroughs(data);
+    }
+    fetchBoroughs();
+  }, []);
 
   async function fetchData(filter) {
     setIsLoading(true);
@@ -77,10 +94,15 @@ export default function MapSection() {
         </section>
 
         {error && <p className="error">{error}</p>}
-        {!error && (isLoading 
-          ? <div className="loading-message-container"><p>Loading map data...</p></div>
-          : <Map crimes={data} center={center} zoom={zoom} />
-        )}
+        {!error && 
+          <Suspense fallback={<div className="loading-message-container">Loading map...</div>}>
+            {isLoading ? 
+              <div className="loading-message-container"><p>Loading map data...</p></div>
+              : 
+              <Map crimes={data} center={center} zoom={zoom} boroughs={boroughs} />
+            }
+          </Suspense>
+        }
       </fieldset>
 
     </section>

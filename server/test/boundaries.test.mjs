@@ -9,6 +9,10 @@ import sinon from 'sinon';
 describe('GET /boundaries', () => {
   let stubGetBoundaries;
 
+  beforeEach(() => {
+    app.cache.clear();
+  });
+
   afterEach(() => {
     stubGetBoundaries.restore();
   });

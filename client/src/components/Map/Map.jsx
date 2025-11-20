@@ -8,7 +8,6 @@ import 'leaflet/dist/leaflet.css';
 import './Map.css';
 import HeatmapLayer from './HeatmapLayer';
 import MapMarker from './MapMarker';
-import { useState, useEffect } from 'react';
 import BoroughBoundary from './BoroughBoundary';
 
 /**
@@ -17,25 +16,11 @@ import BoroughBoundary from './BoroughBoundary';
  * @param {Array} center - Center coordinates for the map [latitude, longitude].
  * @param {number} zoom - Zoom level for the map.
  */
-export default function Map({crimes, center, zoom}) {
+export default function Map({crimes, center, zoom, boroughs}) {
 
   const attribution = 
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-
-  const [boroughs, setBoroughs] = useState([]);
-  useEffect(() => {
-    /**
-     * Fetches the boroughs from the server
-     * by calling the /boundaries endpoint
-     */
-    async function fetchBoroughs() {
-      const response = await fetch('/boundaries');
-      const data = await response.json();
-      setBoroughs(data);
-    }
-    fetchBoroughs();
-  }, []);
 
   /**
  * Gets a color based on the index

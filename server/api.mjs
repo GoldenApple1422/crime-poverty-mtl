@@ -9,6 +9,10 @@ import compression from 'compression';
 const app = express();
 
 app.use(compression());
+const cache = new Map();
+
+// Set app.cache so it can be mocked for testing
+app.cache = cache;
 
 // app.js
 const swaggerDefinition = {
@@ -102,13 +106,19 @@ app.use('/api/poverty', povertyRouter);
  *                   example: Failed to fetch coordinates
  */
 app.get('/coords/:address', async (req, res) => {
+  // Check if the coordinates are already in the cache
+  if(cache.has(req.params.address)) {
+    return res.json(cache.get(req.params.address));
+  }
   try {
     const address = req.params.address;
     // Set to app.getCoordinates so it can be mocked for testing
     const coords = await app.getCoordinates(address);
     // Coordinates are in [longitude, latitude] format by default
     // Reverse to [latitude, longitude] because Leaflet expects that format
-    res.json(coords.reverse());
+    const reversedCoords = coords.reverse();
+    cache.set(address, reversedCoords);
+    res.json(reversedCoords);
   } catch (error) {
     console.error('Error fetching coordinates:', error);
     res.status(500).json({ error: 'Failed to fetch coordinates' });
@@ -211,6 +221,9 @@ const boroughNames = [
  *                   example: Failed to fetch boundaries
  */
 app.get('/boundaries', async (req, res) => {
+  if(cache.has('boundaries')) {
+    return res.json(cache.get('boundaries'));
+  }
   try {
     // Set to app.getBoundaries so it can be mocked for testing
     const filteredBoroughs = await app.getBoundaries();
@@ -220,6 +233,7 @@ app.get('/boundaries', async (req, res) => {
     if(filteredBoroughs.length !== boroughNames.length) {
       throw new Error('Not all boroughs found');
     }
+    cache.set('boundaries', filteredBoroughs);
     res.json(filteredBoroughs);
   } catch (error) {
     console.error('Error fetching boundaries:', error);

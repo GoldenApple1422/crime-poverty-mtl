@@ -1,8 +1,10 @@
-import { useState } from 'react';
-import Map from './Map';
+import { useState, Suspense, lazy } from 'react';
 import './MapSection.css';
 import MapCrimeFilter from './MapCrimeFilter';
 import AddressSearchSection from './AddressSearchSection';
+
+// Lazy load the Map component
+const Map = lazy(() => import('./Map'));
 
 /**
  * MapSection component that encapsulates the map and its filtering controls.
@@ -77,10 +79,15 @@ export default function MapSection() {
         </section>
 
         {error && <p className="error">{error}</p>}
-        {!error && (isLoading 
-          ? <div className="loading-message-container"><p>Loading map data...</p></div>
-          : <Map crimes={data} center={center} zoom={zoom} />
-        )}
+        {!error && 
+          <Suspense fallback={<div className="loading-message-container">Loading map...</div>}>
+            {isLoading ? 
+              <div className="loading-message-container"><p>Loading map data...</p></div>
+              : 
+              <Map crimes={data} center={center} zoom={zoom} />
+            }
+          </Suspense>
+        }
       </fieldset>
 
     </section>

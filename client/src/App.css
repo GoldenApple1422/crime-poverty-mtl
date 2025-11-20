@@ -71,3 +71,11 @@ body{
   0% { opacity: 1; transform: translateY(0); }
   100% { opacity: 0;}
 }
+
+
+.oswald-font {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  /* font-weight: <weight>; */
+  font-style: normal;
+}

@@ -134,16 +134,13 @@ export default function AgeChart(){
         <option value="Anjou">Anjou</option>
         <option value="Outremont">Outremont</option>
         <option value="Pierrefonds-Roxboro">Pierrefonds-Roxboro</option>
-        {/* eslint-disable-next-line max-len */}        
         <option value="Rivière-des-Prairies-Pointe-aux-Trembles">Rivière-des-Prairies-Pointe-aux-Trembles</option>
         <option value="Rosemont-La Petite-Patrie">Rosemont-La Petite-Patrie</option>
         <option value="Saint-Laurent">Saint-Laurent</option>
         <option value="Saint-Léonard">Saint-Léonard</option>
         <option value="Verdun">Verdun</option>
         <option value="Ville-Marie">Ville-Marie</option>
-        {/* eslint-disable-next-line max-len */}
         <option value="Villeray-Saint-Michel-Parc-Extension">Villeray-Saint-Michel-Parc-Extension</option>
-        {/* eslint-disable-next-line max-len */}
         <option value="Côte-des-Neiges-Notre-Dame-de-Grâce">Côte-des-Neiges-Notre-Dame-de-Grâce</option>
         <option value="Lachine">Lachine</option>
         <option value="LaSalle">LaSalle</option>

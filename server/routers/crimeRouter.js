@@ -3,6 +3,9 @@ import express from 'express';
 const crimeRouter = express.Router();
 import { db } from '../db/db.js';
 
+const crimeCache = new Map();
+crimeRouter.cache = crimeCache;
+
 
 /**
  * @swagger
@@ -47,8 +50,12 @@ import { db } from '../db/db.js';
  *                   type: string
  */
 crimeRouter.get('/', async (req, res, next) => {
+  if (crimeCache.has('crimes')){
+    return res.json(crimeCache.get('crimes'));
+  }
   try {
     const crimes = await db.get2021Crimes();
+    crimeCache.set('crimes', crimes);
     res.json(crimes);
   } catch (err) {
     console.error('Error in /api/crimes/' + err); 
@@ -117,6 +124,9 @@ crimeRouter.get('/', async (req, res, next) => {
  *                   type: string
  */
 crimeRouter.get('/:crime', async (req, res, next) => {
+  if (crimeCache.has(req.params.crime + '-crimes')){
+    return res.json(crimeCache.get(req.params.crime + '-crimes'));
+  }
   try {
     const crimeTypes = ['Infractions entrainant la mort', 'Vol de véhicule à moteur', 'Méfait'];
     let crime = req.params.crime;
@@ -130,6 +140,7 @@ crimeRouter.get('/:crime', async (req, res, next) => {
     });
     if (isCrimeInList) {
       const crimes = await db.getFiltered2021Crimes(crime);
+      crimeCache.set(req.params.crime + '-crimes', crimes);
       res.json(crimes);
     } else {
       res.status(404).json({error: 'The crime you are looking for does not exitst'});

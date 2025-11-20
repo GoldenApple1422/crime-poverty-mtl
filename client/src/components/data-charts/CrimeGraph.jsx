@@ -137,6 +137,7 @@ export default function HouseholdChart(){
 function getOptions(){
   return {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         position: 'top',

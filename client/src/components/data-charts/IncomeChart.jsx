@@ -72,6 +72,7 @@ export default function IncomeChart(){
 function getOptions(){
   return {
     indexAxis: 'y',
+    maintainAspectRatio: false,
     responsive: true,
     plugins: {
       legend: {

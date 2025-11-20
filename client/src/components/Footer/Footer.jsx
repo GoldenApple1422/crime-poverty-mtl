@@ -20,7 +20,7 @@ export default function Footer() {
         </a>
       </nav>
       
-      <p className="footer-credit">Dawson College CS&T 520 | Khayer Mian Tran</p>
+      <p className="footer-credit">Dawson College CS&T 520 | Afsana Khayer | Abdullah Mian | Tin Tran</p>
     </footer>
   );
 }

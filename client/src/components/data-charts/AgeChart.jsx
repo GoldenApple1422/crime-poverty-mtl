@@ -126,6 +126,7 @@ export default function AgeChart(){
         id="neighbourhoods"
         value={selectedNeighbourhood}
         onChange={(e) => setSelectedNeighbourhood(e.target.value)}
+        style={{ margin: '20px'}}
       >
 
         <option value="default">--Select A Neigbourhood--</option>

@@ -13,7 +13,7 @@ describe('GET api/poverty/income', () => {
   beforeEach(() => {
     setStub();
     app.cache.clear();
-    app.povertyRouter.cache.clear();
+    app.povertyCache.clear();
   });
   afterEach(() => {
     restoreStub();

@@ -2,6 +2,7 @@ import HouseholdChart from './HouseholdChart.jsx';
 import AgeChart from './AgeChart.jsx';
 import IncomeChart from './IncomeChart.jsx';
 import CrimeGraph from './CrimeGraph.jsx';
+import FadeOnScroll from '../FadeOnScroll';
 import {useState} from 'react';
 import './chart-style.css';
 export default function ChartsSection(){
@@ -30,8 +31,16 @@ export default function ChartsSection(){
           </button>
         )}
       </div>
-      <div className="current-chart">{povCharts[currentPovChartIdx].chart}</div>
-      <div className="current-chart"><CrimeGraph/></div>
+      <div className="current-chart">
+        <FadeOnScroll>
+          {povCharts[currentPovChartIdx].chart}
+        </FadeOnScroll>
+      </div>
+      <div className="current-chart">
+        <FadeOnScroll>
+          <CrimeGraph/>
+        </FadeOnScroll>
+      </div>
     </div>
   );
 }

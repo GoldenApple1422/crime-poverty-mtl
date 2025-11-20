@@ -127,7 +127,9 @@ export default function HouseholdChart(){
         <option value="Vol de véhicule à moteur">Vol de véhicule à moteur</option>
         <option value="Méfait">Méfait</option>
       </select>
-      <Line data = {data} options = {options} />
+      <section className="chartContainer" >
+        <Line data = {data} options = {options} />
+      </section>
     </div>
   );
 }

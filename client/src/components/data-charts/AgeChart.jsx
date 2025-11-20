@@ -150,7 +150,9 @@ export default function AgeChart(){
         <option value="Agglomération de Montréal">Agglomération de Montréal</option>
         <option value="Ville de Montréal">Ville de Montréal</option>
       </select>
-      <Bar data = {data} options = {options} />
+      <section className="chartContainer">
+        <Bar data = {data} options = {options} />
+      </section>
     </div>
   );
 }
@@ -158,6 +160,7 @@ export default function AgeChart(){
 function getOptions(){
   return {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         position: 'top',

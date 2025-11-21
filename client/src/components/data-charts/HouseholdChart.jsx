@@ -11,6 +11,7 @@ import {
 } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
 
+//Sets ChartJs components to use
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -20,10 +21,12 @@ ChartJS.register(
   Legend
 );
 import fetchApi from '../../fetch_api';
+
 export default function HouseholdChart(){
   const [povertyData, setPovertyData] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  //Fetching for household poverty
   useEffect(()=>{
     setLoading(true);
     fetchApi('api/poverty/household').
@@ -41,7 +44,8 @@ export default function HouseholdChart(){
 
   // https://react-chartjs-2.js.org/examples/vertical-bar-chart
   // https://www.chartjs.org/docs/latest/charts/bar.html
-  // getting specific columns 
+
+  //Gettings the neighbourhoods (eg. anjou, outremont, ...) and the relevant percentage
   const labels = povertyData.map(item => item.Quart);
   const totalHouseholds = povertyData.map(item => 
     parseFloat(item['Ensemble des ménages en situation de pauvreté selon la MPC (MT)']?.
@@ -53,6 +57,7 @@ export default function HouseholdChart(){
     parseFloat(item['Ménages avec enfants en situation de pauvreté selon la MPC (ME)']?.
       Pourcentage || 0));
 
+  // Sets the chart data to show, with labels    
   const data = {
     labels,
     datasets: [
@@ -76,7 +81,7 @@ export default function HouseholdChart(){
   const options = getOptions();
 
   return (
-        
+    // Returns the bar chart 
     <div>
       <HouseholdChartDescription/>
       <section className="chartContainer">
@@ -86,6 +91,7 @@ export default function HouseholdChart(){
   );
 }
 
+//Return chart options for styling
 function getOptions(){
   return {
     responsive: true,

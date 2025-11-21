@@ -12,13 +12,13 @@ This website explores the correlation or lack thereof between crime and poverty 
 
 ## Screenshots
 #### Header component
-![image](/uploads/6c7075b9158d0405c66f39e4462f6458/image.png){width=900 height=223}
+![image](/uploads/c2da0f26335d0cbda062855ba141888d/image.png){width=900 height=371}
 
 #### Poverty By Household chart
 ![image](/uploads/dae6e113b72726acc4421eba45c8f471/image.png){width=888 height=600}
 
 #### Poverty By Age chart
-![image](/uploads/714d5233ac9654378653986e247b5b0b/image.png){width=876 height=600}
+![image](/uploads/057b868691af0d887717beffbcfe3c64/image.png){width=900 height=454}
 
 #### Poverty By Age filtered by a neigbourhood
 ![image](/uploads/f7e86d6c23a72a5cf3f9e799315e6580/image.png){width=852 height=600}
@@ -33,7 +33,7 @@ This website explores the correlation or lack thereof between crime and poverty 
 ![image](/uploads/9196892b750cfad74bd6d85063ffab52/image.png){width=900 height=551}
 
 #### Map
-![image](/uploads/b1b31d7248d1f4ffde5484c495af94de/image.png){width=878 height=600}
+![image](/uploads/1ef24ac908fb8e09da63265e489fd3f1/image.png){width=900 height=583}
 
 #### Footer
 ![image](/uploads/dd4f76dafa9b965db5b1d25367c36104/image.png){width=900 height=39}
@@ -44,64 +44,99 @@ This website explores the correlation or lack thereof between crime and poverty 
 (Used ai for the structure)
 ```
 client
-|─ dist
-|  |─ assets
-|  |─ index.html
-|  └─ vite.svg
-|─ node_modules
-|─ public
-|  |─ logo.png
-|  └─ vite.svg
-|─ src
-|  |─ data-charts
-|  |  |─ AgeChart.jsx
-|  |  |─ AgeChartDescription.jsx
-|  |  |─ ChartSection.jsx
-|  |  |─ CrimeGraph.jsx
-|  |  |─ CrimeGraphD.jsx
-|  |  |─ HouseholdChart.jsx
-|  |  |─ IncomeChart.jsx
-|  |  └─ IncomeChartD.jsx
-|  |─ components
-|  |  |─ Footer.jsx
-|  |  |─ Header.jsx
-|  |  └─ Map.jsx
-|  |─ App.jsx
-|  |─ App.css
-|  |─ index.css
-|  └─ main.jsx
-|─ .eslintrc.js
-|─ package-lock.json
-|─ package.json
-|─ index.html
-|─ README.md
+│
+├─ dist
+│   ├─ assets
+│   ├─ index.html
+│   └─ vite.svg
+│
+├─ public
+│   ├─ logo.png
+│   └─ vite.svg
+│
+├─ src
+│   ├─ assets
+│   │   ├─ react.svg
+│   │   └─ tracking.png
+│   │
+│   ├─ components
+│   │   │
+│   │   ├─ data-charts
+│   │   │   ├─ AgeChart.jsx
+│   │   │   ├─ AgeChartDescription.jsx
+│   │   │   ├─ chart-style.css
+│   │   │   ├─ ChartsSection.jsx
+│   │   │   ├─ CrimeGraph.jsx
+│   │   │   ├─ CrimeGraphDescription.jsx
+│   │   │   ├─ HouseholdChart.jsx
+│   │   │   ├─ HouseholdChartDescription.jsx
+│   │   │   ├─ IncomeChart.jsx
+│   │   │   └─ IncomeChartDescription.jsx
+│   │   │
+│   │   ├─ Footer
+│   │   │   ├─ Footer.css
+│   │   │   └─ Footer.jsx
+│   │   │
+│   │   ├─ Map
+│   │   │   ├─ AddressSearchSection.jsx
+│   │   │   ├─ BoroughBoundary.jsx
+│   │   │   ├─ HeatmapLayer.jsx
+│   │   │   ├─ Map.css
+│   │   │   ├─ Map.jsx
+│   │   │   ├─ MapCrimeFilter.jsx
+│   │   │   ├─ MapMarker.jsx
+│   │   │   └─ MapSection.jsx
+│   │   │
+│   │   ├─ Analysis.jsx
+│   │   ├─ FadeOnScroll.jsx
+│   │   └─ Header.jsx
+│   │
+│   ├─ fetch_api.js
+│   ├─ App.jsx
+│   ├─ App.css
+│   ├─ index.css
+│   └─ main.jsx
+│
+├─ .eslintrc.js
+├─ package-lock.json
+├─ package.json
+├─ index.html
 └─ vite.config.js
 
+
 server
-|─ bin
-|  └─ www
-|─ db
-|  └─ db.js
-|─ node_modules
-|─ public
-|  └─ index.html
-|─ routes
-|  |─ crimeRouter.js
-|  └─ povertyRouter.js
-|─ test
-|  |─ crime.test.mjs
-|  |─ loading.test.mjs
-|  └─ poverty.test.mjs
-|─ utils
-|  |─ filereader.mjs
-|  └─ seed.mjs
-|─ api.mjs
-|─ package-lock.json
-|─ package.json
+│
+├─ bin
+│   └─ www
+│
+├─ db
+│   └─ db.js
+│
+├─ public
+│   └─ index.html
+│
+├─ routes
+│   ├─ crimeRouter.js
+│   └─ povertyRouter.js
+│
+├─ test
+│   ├─ crime.test.mjs
+│   ├─ loading.test.mjs
+│   └─ poverty.test.mjs
+│
+├─ utils
+│   ├─ filereader.mjs
+│   └─ seed.mjs
+│
+├─ api.mjs
+├─ package-lock.json
+├─ package.json
 └─ .env
+
 
 planning
 └─ Proposal and Wire Frames
+
 
 ```
 

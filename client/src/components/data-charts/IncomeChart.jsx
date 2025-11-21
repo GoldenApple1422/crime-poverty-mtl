@@ -11,6 +11,7 @@ import {
 } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
 
+//Registering the chartjs components to use
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -20,10 +21,12 @@ ChartJS.register(
   Legend
 );
 import fetchApi from '../../fetch_api';
+
 export default function IncomeChart(){
   const [povertyData, setPovertyData] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  //Fetching for poverty by income
   useEffect(()=>{
     setLoading(true);
     fetchApi('api/poverty/income').
@@ -41,6 +44,8 @@ export default function IncomeChart(){
 
   // https://react-chartjs-2.js.org/examples/vertical-bar-chart
   // https://www.chartjs.org/docs/latest/charts/bar.html
+
+  //Getting the neighbourhood and data
   const labels = povertyData.map(item => item.Quart);
   const underTheSFR = povertyData.map(item => 
     parseFloat(item['Population totale sous le SFR-ApI']?.Pourcentage || 0));
@@ -50,7 +55,7 @@ export default function IncomeChart(){
     labels,
     datasets: [
       {
-        label: 'Population under living under the low-income threshold (%)',
+        label: 'Population living under the low-income threshold (%)',
         data: underTheSFR,
         backgroundColor: 'rgba(49, 142, 108, 0.6)',
       },
@@ -60,16 +65,21 @@ export default function IncomeChart(){
 
   return (
         
-    <div style={{ width: '100%', height: '800px' }}>
+    <div>
       <IncomeChartDescription/>
-      <Bar data={data} options={options} />
+      <section className="chartContainer">
+        <Bar data={data} options={options} />
+      </section>
     </div>
   );
 }
 
+//Getting the options
 function getOptions(){
   return {
+    //Sets the chart to be horizontal
     indexAxis: 'y',
+    maintainAspectRatio: false,
     responsive: true,
     plugins: {
       legend: {

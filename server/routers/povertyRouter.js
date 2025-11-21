@@ -1,10 +1,10 @@
-/* eslint-disable max-len */
 import express from 'express';
 const povertyRouter = express.Router();
 import { db } from '../db/db.js';
 
 
-
+const povertyCache = new Map();
+povertyRouter.cache = povertyCache;
 
 /**
  * @swagger
@@ -39,15 +39,18 @@ import { db } from '../db/db.js';
  *                   type: string
  */
 povertyRouter.get('/income', async (req, res, next) => {
+  if (povertyCache.has('income')){
+    return res.json(povertyCache.get('income'));
+  }
+
   try {
     const poverty = await db.getPovertyIncomeData();
-
     const result = poverty.map(item => ({
       Quart: item.Quart,
       'Population totale sous le SFR-ApI': 
       item['Population totale sous le SFR-ApI'],
     }));
-
+    povertyCache.set('income', result);
     res.json(result);
   } catch (err) {
     console.error('Error in /api/poverty/income:', err);
@@ -109,6 +112,9 @@ povertyRouter.get('/income', async (req, res, next) => {
  *                   type: string
  */
 povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
+  if (povertyCache.has(req.params.neighborhood + '-income')){
+    return res.json(povertyCache.get(req.params.neighborhood + '-income'));
+  }
   try {
     const neighborhoods = ['Anjou', 'Outremont', 'Pierrefonds-Roxboro',
       'Rivière-des-Prairies-Pointe-aux-Trembles', 'Rosemont-La Petite-Patrie',
@@ -139,7 +145,7 @@ povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
         item['PR - Immigrantes récentes (2016 à 2021) sous le SFR-ApI'],
         'Personnes autochtones sous le SFR-ApI': item['Personnes autochtones sous le SFR-ApI']
       };
-
+      povertyCache.set(req.params.neighborhood + '-income', result);
       res.json(result);
     }else{
       res.status(404).json({error: 'The neighbourhood does not exist'});
@@ -189,8 +195,12 @@ povertyRouter.get('/income/:neighborhood', async (req, res, next) => {
  *                   type: string
  */
 povertyRouter.get('/household', async (req, res, next) => {
+  if(povertyCache.has('household')){
+    return res.json(povertyCache.get('household'));
+  }
   try {
     const poverty = await db.getPovertyHouseholdData();
+    povertyCache.set('household', poverty);
     res.json(poverty);
   } catch (err) {
     console.error('Error in /api/poverty/household' + err); 
@@ -237,8 +247,12 @@ povertyRouter.get('/household', async (req, res, next) => {
  *                   type: string
  */
 povertyRouter.get('/age', async (req, res, next) => {
+  if(povertyCache.has('age')){
+    return res.json(povertyCache.get('age'));
+  }
   try {
     const poverty = await db.getPovertyAgeData();
+    povertyCache.set('age', poverty);
     res.json(poverty);
   } catch (err) {
     console.error('Error in /poverty/age:', err);
@@ -312,6 +326,9 @@ povertyRouter.get('/age', async (req, res, next) => {
  *                   type: string
  */
 povertyRouter.get('/age/:neighborhood', async (req, res, next) => {
+  if (povertyCache.has(req.params.neighborhood + '-age')){
+    return res.json(povertyCache.get(req.params.neighborhood + '-age'));
+  }
   try{
     const neighborhoods = ['Anjou', 'Outremont', 'Pierrefonds-Roxboro',
       'Rivière-des-Prairies-Pointe-aux-Trembles', 'Rosemont-La Petite-Patrie',
@@ -340,6 +357,7 @@ povertyRouter.get('/age/:neighborhood', async (req, res, next) => {
         'MPC 65 à 84 ans': item['MPC 65 à 84 ans'],
         'MPC 85 ans et plus': item['MPC 85 ans et plus']
       };
+      povertyCache.set(req.params.neighborhood + '-age', result);
       res.json(result);
     }
   }catch (err) {

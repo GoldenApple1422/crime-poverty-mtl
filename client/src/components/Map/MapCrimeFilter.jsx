@@ -16,10 +16,10 @@ export default function MapCrimeFilter({ fetchData }) {
         }}
         className="filter-control"
       >
-        <option value="default" selected disabled>-- Select a filter --</option>
-        <option value="Infractions entrainant la mort">Infractions entrainant la mort</option>
-        <option value="Vol de véhicule à moteur">Vol de véhicule à moteur</option>
-        <option value="Méfait">Méfait</option>
+        <option value="default" selected disabled >-- Select a filter --</option>
+        <option value="Infractions entrainant la mort" >Infractions entrainant la mort</option>
+        <option value="Vol de véhicule à moteur" >Vol de véhicule à moteur</option>
+        <option value="Méfait" >Méfait</option>
         <option value="">All</option>
       </select>
     </div>

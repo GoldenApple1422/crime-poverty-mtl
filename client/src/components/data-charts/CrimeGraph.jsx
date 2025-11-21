@@ -41,24 +41,38 @@ export default function HouseholdChart(){
 
     fetchApi(endpoint).
       then(data => {
-        const crimeCountByMonth = {};
-
+        //setting them all with 0 so that the months appear on the graph even 
+        //if certain months dont have any crimes
+        const crimeCountByMonth = {
+          '2021-01': 0,
+          '2021-02': 0,
+          '2021-03': 0,
+          '2021-04': 0,
+          '2021-05': 0,
+          '2021-06': 0,
+          '2021-07': 0,
+          '2021-08': 0,
+          '2021-09': 0,
+          '2021-10': 0,
+          '2021-11': 0,
+          '2021-12': 0,
+        };
 
         data.forEach(crime => {
           const date = new Date(crime.DATE);
           if (!isNaN(date)) {
-            const month = date.getMonth();
-            const year = date.getFullYear();
-            const key = `${year}-${month + 1}`;
+            //so that it always starts with 0
+            //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart
+            const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+            const year = date.getUTCFullYear();
+            const key = `${year}-${month}`;
 
-            if (!crimeCountByMonth[key]) {
-              crimeCountByMonth[key] = 0;
+            if (crimeCountByMonth[key] !== undefined) {
+              crimeCountByMonth[key] += 1;
             }
-            crimeCountByMonth[key] += 1;
           }
         });
 
-        /* eslint-disable-next-line max-len */
         // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries
         const crimePerMonthArray = Object.entries(crimeCountByMonth).map(([month, count]) => ({
           month,
@@ -100,6 +114,7 @@ export default function HouseholdChart(){
         
     <div>
       <CrimeGraphDescription/>
+      {/* drop down menu to select specific neighborhood */}
       <label htmlFor="neighbourhoods">Choose Crime Type:</label>
       <select
         name="neighbourhoods"
@@ -114,7 +129,9 @@ export default function HouseholdChart(){
         <option value="Vol de véhicule à moteur">Vol de véhicule à moteur</option>
         <option value="Méfait">Méfait</option>
       </select>
-      <Line data = {data} options = {options} />
+      <section className="chartContainer" >
+        <Line data = {data} options = {options} />
+      </section>
     </div>
   );
 }
@@ -122,6 +139,7 @@ export default function HouseholdChart(){
 function getOptions(){
   return {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         position: 'top',

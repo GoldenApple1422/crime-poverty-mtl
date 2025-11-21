@@ -12,6 +12,9 @@ let stubReadAll;
 describe('GET api/poverty/income', () => {
   beforeEach(() => {
     setStub();
+    app.cache.clear();
+    app.povertyCache.clear();
+    app.crimeCache.clear();
   });
   afterEach(() => {
     restoreStub();

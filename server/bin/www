@@ -2,11 +2,11 @@
 
 import app from '../api.mjs';
 import { db } from '../db/db.js';
-const port = process.env.Port || 3000;
+const port = process.env.PORT || 3000;
 
 try{
     console.log(`trying to connect on http://localhost:${port}`);
-    await db.connect('dev');
+    await db.connect(process.env.DB || 'dev');
 }catch (e){
     console.error('could not connect');
     console.dir(e);

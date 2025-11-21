@@ -20,6 +20,9 @@ describe('GET api/crimes', () => {
   });
   beforeEach(() => {
     setStub(mockData);
+    app.cache.clear();
+    app.povertyCache.clear();
+    app.crimeCache.clear();
   });
   afterEach(() => {
     restoreStub();
@@ -75,7 +78,7 @@ describe('GET api/crimes/crime', () => {
 
 
 function getMockData() {
-  return {
+  return [{
     categorie: 'Méfait',
     date: '2021-11-11T00:00:00.000Z',
     quart: 'jour',
@@ -86,7 +89,7 @@ function getMockData() {
     coordinates: [
       50.0, 50.0
     ]
-  };
+  }];
 }
 
 function setStub(mockData) {

@@ -31,10 +31,10 @@ export default function AgeChart(){
     setLoading(true);
 
     const endpoint =
-            selectedNeighbourhood === 'AllNeigbourhoods'
-              ? 'api/poverty/age'
-            //encoding so the url isnt corrupted
-              : `api/poverty/age/${encodeURIComponent(selectedNeighbourhood)}`;
+      selectedNeighbourhood === 'AllNeigbourhoods'
+        ? 'api/poverty/age'
+      //encoding so the url isnt corrupted
+        : `api/poverty/age/${encodeURIComponent(selectedNeighbourhood)}`;
 
     fetchApi(endpoint).
       then((data) => {
@@ -53,7 +53,14 @@ export default function AgeChart(){
   if (loading) return <p>Loading age poverty chart...</p>;
 
   // https://react-chartjs-2.js.org/examples/vertical-bar-chart
-  const labels = povertyData.map(item => item.Quart);
+  //Getting specific age groups 
+  const labels = povertyData.map(item => {
+    if(item.Quart === 'Rivière-des-Prairies-Pointe-aux-Trembles'){
+      item.Quart = 'RDP';
+    }  
+    return item.Quart;
+  }
+  );
   const totalPopulation = povertyData.map(item => 
     parseFloat(item['MPC population totale']?.Pourcentage || 0));
   const tennagers = povertyData.map(item => 
@@ -68,14 +75,19 @@ export default function AgeChart(){
     parseFloat(item['MPC 65 à 84 ans']?.Pourcentage || 0));
   const senior85Plus = povertyData.map(item => 
     parseFloat(item['MPC 85 ans et plus']?.Pourcentage || 0));
-  const data = {
-    labels,
-    datasets: [
-      {
-        label: 'By Total Population (%)',
-        data: totalPopulation,
-        backgroundColor: 'rgba(38, 251, 180, 0.6)',
-      },
+  //this is to make sure that if all the neighborhoods are selected 
+  //it shows only the total popylation % and not every single
+  //age type since it was unreadable with all the columns
+  const datasets = [
+    {
+      label: 'By Total Population (%)',
+      data: totalPopulation,
+      backgroundColor: 'rgba(38, 251, 180, 0.6)',
+    }
+  ];
+
+  if (selectedNeighbourhood !== 'AllNeigbourhoods') {
+    datasets.push(
       {
         label: 'By Teenagers (%)',
         data: tennagers,
@@ -106,7 +118,11 @@ export default function AgeChart(){
         data: senior85Plus,
         backgroundColor: 'rgba(32, 160, 109, 0.6)',
       }
-    ]
+    );
+  };
+  const data = {
+    labels,
+    datasets
   };
   const options = getOptions();
 
@@ -114,12 +130,14 @@ export default function AgeChart(){
         
     <div>
       <AgeChartDescription/>
+      {/* drop down menu to select a specific neignborhood */}
       <label htmlFor="neighbourhoods">Choose a Neighbourhood:</label>
       <select
         name="neighbourhoods"
         id="neighbourhoods"
         value={selectedNeighbourhood}
         onChange={(e) => setSelectedNeighbourhood(e.target.value)}
+        style={{ margin: '20px'}}
       >
 
         <option value="default">--Select A Neigbourhood--</option>
@@ -127,16 +145,13 @@ export default function AgeChart(){
         <option value="Anjou">Anjou</option>
         <option value="Outremont">Outremont</option>
         <option value="Pierrefonds-Roxboro">Pierrefonds-Roxboro</option>
-        {/* eslint-disable-next-line max-len */}        
         <option value="Rivière-des-Prairies-Pointe-aux-Trembles">Rivière-des-Prairies-Pointe-aux-Trembles</option>
         <option value="Rosemont-La Petite-Patrie">Rosemont-La Petite-Patrie</option>
         <option value="Saint-Laurent">Saint-Laurent</option>
         <option value="Saint-Léonard">Saint-Léonard</option>
         <option value="Verdun">Verdun</option>
         <option value="Ville-Marie">Ville-Marie</option>
-        {/* eslint-disable-next-line max-len */}
         <option value="Villeray-Saint-Michel-Parc-Extension">Villeray-Saint-Michel-Parc-Extension</option>
-        {/* eslint-disable-next-line max-len */}
         <option value="Côte-des-Neiges-Notre-Dame-de-Grâce">Côte-des-Neiges-Notre-Dame-de-Grâce</option>
         <option value="Lachine">Lachine</option>
         <option value="LaSalle">LaSalle</option>
@@ -150,7 +165,9 @@ export default function AgeChart(){
         <option value="Agglomération de Montréal">Agglomération de Montréal</option>
         <option value="Ville de Montréal">Ville de Montréal</option>
       </select>
-      <Bar data = {data} options = {options} />
+      <section className="chartContainer">
+        <Bar data = {data} options = {options} />
+      </section>
     </div>
   );
 }
@@ -158,6 +175,7 @@ export default function AgeChart(){
 function getOptions(){
   return {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         position: 'top',

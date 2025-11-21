@@ -5,8 +5,16 @@ import swaggerUi from 'swagger-ui-express';
 import swaggerJSDoc from 'swagger-jsdoc';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import compression from 'compression';
 const app = express();
 
+app.use(compression());
+const cache = new Map();
+
+// Set app.cache so it can be mocked for testing
+app.cache = cache;
+app.povertyCache = povertyRouter.cache;
+app.crimeCache = crimeRouter.cache;
 // app.js
 const swaggerDefinition = {
   openapi: '3.0.0',
@@ -43,7 +51,19 @@ const swaggerSpec = swaggerJSDoc(options);
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Serve static files from the public directory
-app.use(express.static('../client/dist'));
+// https://web.dev/articles/codelab-http-cache
+app.use(express.static('../client/dist', {
+  etag: true,
+  lastModified: true,
+  setHeaders: (res, path) => {
+    // No real need for regex since we only have a single HTML file
+    if (path.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    } else if (path.includes('/assets/') || path.includes('.png')) {
+      res.setHeader('Cache-Control', 'max-age=31536000');
+    }
+  },
+}));
 
 // Mount all API routes under /api
 app.use('/api/crimes', crimeRouter);
@@ -87,13 +107,19 @@ app.use('/api/poverty', povertyRouter);
  *                   example: Failed to fetch coordinates
  */
 app.get('/coords/:address', async (req, res) => {
+  // Check if the coordinates are already in the cache
+  if(cache.has(req.params.address)) {
+    return res.json(cache.get(req.params.address));
+  }
   try {
     const address = req.params.address;
     // Set to app.getCoordinates so it can be mocked for testing
     const coords = await app.getCoordinates(address);
     // Coordinates are in [longitude, latitude] format by default
     // Reverse to [latitude, longitude] because Leaflet expects that format
-    res.json(coords.reverse());
+    const reversedCoords = coords.reverse();
+    cache.set(address, reversedCoords);
+    res.json(reversedCoords);
   } catch (error) {
     console.error('Error fetching coordinates:', error);
     res.status(500).json({ error: 'Failed to fetch coordinates' });
@@ -131,6 +157,108 @@ async function getCoordinates(address) {
 
 // Set for testing purposes
 app.getCoordinates = getCoordinates;
+
+// Boroughs that are included in the analysis
+const boroughNames = [
+  'Ahuntsic-Cartierville',
+  'Anjou',
+  'Côte-des-Neiges—Notre-Dame-de-Grâce',
+  'Lachine',
+  'LaSalle',
+  'Plateau-Mont-Royal',
+  'Sud-Ouest',
+  'L\'Île-Bizard—Sainte-Geneviève',
+  'Mercier—Hochelaga-Maisonneuve',
+  'Montréal-Nord',
+  'Outremont',
+  'Pierrefonds-Roxboro',
+  'Rivière-des-Prairies—Pointe-aux-Trembles',
+  'Rosemont—La Petite-Patrie',
+  'Saint-Laurent',
+  'Saint-Léonard',
+  'Verdun',
+  'Ville-Marie',
+  'Villeray—Saint-Michel—Parc-Extension'
+];
+
+/**
+ * @swagger
+ * /boroughs:
+ *  get:
+ *     summary: Get Montreal borough boundaries
+ *     description: >
+ *       Uses the [Open North Represent Civic Information API](https://represent.opennorth.ca)
+ *       and returns a list of Montreal boroughs with their `simple_shape` geometry.
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved filtered borough boundaries
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   name:
+ *                     type: string
+ *                     description: Name of the borough
+ *                   simple_shape:
+ *                     type: object
+ *                     description: GeoJSON geometry of the borough
+ *                     example:
+ *                       type: "MultiPolygon"
+ *                       coordinates:
+ *                         - - - [ -73.567, 45.501 ]
+ *                           - [ -73.566, 45.502 ]
+ *       500:
+ *         description: Failed to fetch boundaries
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: Failed to fetch boundaries
+ */
+app.get('/boundaries', async (req, res) => {
+  if(cache.has('boundaries')) {
+    return res.json(cache.get('boundaries'));
+  }
+  try {
+    // Set to app.getBoundaries so it can be mocked for testing
+    const filteredBoroughs = await app.getBoundaries();
+    if(filteredBoroughs.length === 0) {
+      throw new Error('No boroughs found');
+    }
+    if(filteredBoroughs.length !== boroughNames.length) {
+      throw new Error('Not all boroughs found');
+    }
+    cache.set('boundaries', filteredBoroughs);
+    res.json(filteredBoroughs);
+  } catch (error) {
+    console.error('Error fetching boundaries:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * This function fetches the boroughs from the Open North Represent Civic Information API
+ * @returns The list of filtered boroughs with their `simple_shape` geometry
+ */
+async function getBoundaries() {
+  const response = await fetch('https://represent.opennorth.ca/boundaries/montreal-boroughs-and-districts/simple_shape');
+  if(!response.ok) {
+    throw new Error(`Open North Represent Civic API request failed with status ${response.status}`);
+  }
+  const data = await response.json();
+  const boroughs = data['objects'];
+  const filteredBoroughs = boroughs.filter((b) => boroughNames.includes(b.name));
+  return filteredBoroughs;
+}
+
+// Set for testing purposes
+app.getBoundaries = getBoundaries;
 
 // 404 handler for unmatched routes
 app.use((req, res) => {

@@ -9,13 +9,11 @@
     "dev": "cd server && node --watch bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
     "lint": "cd server && eslint .",
-    "seed": "cd server && node utils/seed.js",
-    "bundlesize": "bundlesize"
+    "seed": "cd server && node utils/seed.js"
   },
   "author": "Abdullah Mian, Tin Tran, Afsana Khayer",
   "license": "ISC",
   "devDependencies": {
-    "bundlesize2": "^0.0.35",
     "chai": "^6.2.0",
     "chai-as-promised": "^8.0.2",
     "csv-parse": "^6.1.0",

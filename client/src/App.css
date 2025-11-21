@@ -7,6 +7,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-color: #242424;
+  color: white;
 }
 
 .logo {
@@ -43,4 +45,39 @@
 
 .read-the-docs {
   color: #888;
+}
+
+body{
+  background-color: #242424;
+  color: white;
+}
+
+
+.fade-in {
+  opacity: 1;
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+.fade-out {
+  opacity: 0;
+  animation: fadeOut 0.5s ease-out forwards;
+}
+
+/* animation that changes opacity */
+@keyframes fadeIn {
+  0% { opacity: 0;}
+  100% { opacity: 1}
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1}
+  100% { opacity: 0;}
+}
+
+
+.oswald-font {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  /* font-weight: <weight>; */
+  font-style: normal;
 }

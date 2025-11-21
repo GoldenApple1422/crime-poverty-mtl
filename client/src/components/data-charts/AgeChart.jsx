@@ -56,7 +56,7 @@ export default function AgeChart(){
   //Getting specific age groups 
   const labels = povertyData.map(item => {
     if(item.Quart === 'Rivière-des-Prairies-Pointe-aux-Trembles'){
-      item.Quart = 'RDB';
+      item.Quart = 'RDP';
     }  
     return item.Quart;
   }

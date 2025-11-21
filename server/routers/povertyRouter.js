@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import express from 'express';
 const povertyRouter = express.Router();
 import { db } from '../db/db.js';

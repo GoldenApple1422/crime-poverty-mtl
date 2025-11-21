@@ -73,7 +73,6 @@ export default function HouseholdChart(){
           }
         });
 
-        /* eslint-disable-next-line max-len */
         // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries
         const crimePerMonthArray = Object.entries(crimeCountByMonth).map(([month, count]) => ({
           month,

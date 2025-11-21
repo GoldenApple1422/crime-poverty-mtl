@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import express from 'express';
 const crimeRouter = express.Router();
 import { db } from '../db/db.js';

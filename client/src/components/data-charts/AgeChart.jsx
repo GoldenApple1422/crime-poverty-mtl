@@ -54,7 +54,13 @@ export default function AgeChart(){
 
   // https://react-chartjs-2.js.org/examples/vertical-bar-chart
   //Getting specific age groups 
-  const labels = povertyData.map(item => item.Quart);
+  const labels = povertyData.map(item => {
+    if(item.Quart === 'Rivière-des-Prairies-Pointe-aux-Trembles'){
+      item.Quart = 'RDP';
+    }  
+    return item.Quart;
+  }
+  );
   const totalPopulation = povertyData.map(item => 
     parseFloat(item['MPC population totale']?.Pourcentage || 0));
   const tennagers = povertyData.map(item => 

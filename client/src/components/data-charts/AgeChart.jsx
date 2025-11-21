@@ -31,10 +31,10 @@ export default function AgeChart(){
     setLoading(true);
 
     const endpoint =
-            selectedNeighbourhood === 'AllNeigbourhoods'
-              ? 'api/poverty/age'
-            //encoding so the url isnt corrupted
-              : `api/poverty/age/${encodeURIComponent(selectedNeighbourhood)}`;
+      selectedNeighbourhood === 'AllNeigbourhoods'
+        ? 'api/poverty/age'
+      //encoding so the url isnt corrupted
+        : `api/poverty/age/${encodeURIComponent(selectedNeighbourhood)}`;
 
     fetchApi(endpoint).
       then((data) => {
@@ -53,6 +53,7 @@ export default function AgeChart(){
   if (loading) return <p>Loading age poverty chart...</p>;
 
   // https://react-chartjs-2.js.org/examples/vertical-bar-chart
+  //Getting specific age groups 
   const labels = povertyData.map(item => item.Quart);
   const totalPopulation = povertyData.map(item => 
     parseFloat(item['MPC population totale']?.Pourcentage || 0));
@@ -68,6 +69,9 @@ export default function AgeChart(){
     parseFloat(item['MPC 65 à 84 ans']?.Pourcentage || 0));
   const senior85Plus = povertyData.map(item => 
     parseFloat(item['MPC 85 ans et plus']?.Pourcentage || 0));
+  //this is to make sure that if all the neighborhoods are selected 
+  //it shows only the total popylation % and not every single
+  //age type since it was unreadable with all the columns
   const datasets = [
     {
       label: 'By Total Population (%)',
@@ -120,6 +124,7 @@ export default function AgeChart(){
         
     <div>
       <AgeChartDescription/>
+      {/* drop down menu to select a specific neignborhood */}
       <label htmlFor="neighbourhoods">Choose a Neighbourhood:</label>
       <select
         name="neighbourhoods"

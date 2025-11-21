@@ -52,6 +52,7 @@ body{
   color: white;
 }
 
+
 .fade-in {
   opacity: 1;
   animation: fadeIn 0.5s ease-in forwards;
@@ -62,13 +63,14 @@ body{
   animation: fadeOut 0.5s ease-out forwards;
 }
 
+/* animation that changes opacity */
 @keyframes fadeIn {
   0% { opacity: 0;}
-  100% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1}
 }
 
 @keyframes fadeOut {
-  0% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 1}
   100% { opacity: 0;}
 }
 

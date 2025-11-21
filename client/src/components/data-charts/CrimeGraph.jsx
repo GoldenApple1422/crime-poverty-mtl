@@ -41,6 +41,8 @@ export default function HouseholdChart(){
 
     fetchApi(endpoint).
       then(data => {
+        //setting them all with 0 so that the months appear on the graph even 
+        //if certain months dont have any crimes
         const crimeCountByMonth = {
           '2021-01': 0,
           '2021-02': 0,
@@ -113,6 +115,7 @@ export default function HouseholdChart(){
         
     <div>
       <CrimeGraphDescription/>
+      {/* drop down menu to select specific neighborhood */}
       <label htmlFor="neighbourhoods">Choose Crime Type:</label>
       <select
         name="neighbourhoods"
